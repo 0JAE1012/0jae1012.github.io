@@ -60,7 +60,7 @@ function wire(){
  const q=s=>el.querySelector(s),slider=q('.time'),dist=q('.distance'),play=q('.play')
  let u=0,visible=false,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,frame
  const paint=()=>{
- const d=+dist.value,[svg,step,formula]=(el.dataset.type==='PBR'?pbr:rtt)(d,Math.min(1,u*1.13))
+ const d=+dist.value,[svg,step,formula]=(el.dataset.type==='PBR'?pbr:el.dataset.type==='RTT'?rtt:carFrame(el.dataset.type))(d,Math.min(1,u*1.13))
  q('svg').innerHTML=svg;q('.step').textContent=step;q('output').textContent=d.toFixed(1)+' m';q('.formula').textContent=formula;slider.value=u*1000
  play.textContent=running?t('Ⅱ Pause','Ⅱ 정지'):t('▶ Play','▶ 재생')
  }
