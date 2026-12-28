@@ -165,3 +165,20 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .exWipe i{position:absolute;inset:0 auto 0 var(--split);border-left:2px solid white;box-shadow:0 0 4px #0009}
 @media(max-width:540px){.exButtons button{padding:6px 9px;font-size:14px}.exButtons{gap:6px}.exSpot{border-width:1px}.exSpot[aria-pressed=true]{border-width:2px}.exLine{font-size:14px}.exPlot{padding:10px}.exScene svg text{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.exPlot i,.exRowMark{transition:none}}
+
+.prLink{display:block;position:relative;border-bottom:1px solid var(--line);padding:23px 42px 23px 0;color:var(--muted)}
+.prLink:after{content:'→';position:absolute;right:6px;top:40%;font-size:23px;color:var(--blue)}
+.prLink strong{display:block;color:var(--text);font-size:clamp(19px,3vw,24px);line-height:1.45;margin:5px 0}
+.prLink:hover strong,.prLink i,.prLead b,.prRef a,.prEnd a{color:var(--blue)}
+.prLink i{font-style:normal;font-size:14px}
+.prLink span,.prInfo,.prRef{font-size:15px;color:var(--muted)}
+.pr.page h1{font-size:clamp(29px,4vw,45px);line-height:1.28}
+.prLead{background:var(--tint);border-left:3px solid var(--blue);padding:18px 24px;margin:30px 0 18px}
+.prLead p{margin:6px 0 0;color:var(--text);font-size:20px}
+.prStep{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.prStep>span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tint);color:var(--blue);font:bold 22px Georgia}
+.pr .prStep h2{margin:6px 0 10px;font-size:21px}
+.prStep p{margin:0;line-height:1.8}
+.prEnd{border-top:1px solid var(--line);margin-top:46px;padding-top:18px}
+@media(max-width:550px){.prStep{grid-template-columns:32px 1fr;gap:10px}.prStep>span{width:32px;height:32px;font-size:18px}.prStep p{font-size:16px}.pr .prStep h2{margin-top:2px}.prLead{padding:16px}.prLink small{display:block}}
+

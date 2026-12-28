@@ -92,14 +92,14 @@ $('#lang').textContent=ko?'EN':'한국어'
 const sub=['patents','awards','skills'].includes(id)
 const kNoteActive=k;const page=proj>=0?'projects':study>=0||group?'publications':sub?'cv':id
 $('#links').innerHTML=navItems.map(([k,en,kr])=>'<a href="#'+k+'" class="'+(k===(a||kNoteActive||pin>=0?'':page)?'on':'')+'">'+t(en,kr)+'</a>').join('')
-$('main').innerHTML=study>=0?studyNote(study):pin>=0?patentNote(pin):k?keyNote():a?note():page==='about'?about():page==='publications'?pubs():page==='projects'?projects():page==='disclosures'?disclosures():page==='cv'?cv():home()
+$('main').innerHTML=study>=0?studyNote(study):pin>=0?patentNote(pin):k?keyNote():a?note():page==='about'?about():page==='publications'?pubs():page==='projects'?projects(proj):page==='disclosures'?disclosures():page==='cv'?cv():home()
 if(page==='cv')$('#printCV').onclick=()=>window.print()
 document.title=$('h1').textContent+' | '+(id?'0JAE':'Wireless Security')
 if(a){$('#place').selectedIndex=place;$('#place').onchange=chart;chart()}if(a||k){$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent=t('Copied!','복사 완료')}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=t('Press Ctrl/Cmd + C','Ctrl/Cmd + C로 복사하세요')}}}
 if(pin>=0||study===7||study===9)patentControls()
 exploreNote(a?"channel-sounding":k?"keyless-entry":id)
 wire();wave()
-if(proj>=0){const detail=$('#'+id);detail.open=true;detail.scrollIntoView()}else if(sub||group)$('#'+id).scrollIntoView();else if(keep){if(anchor)scrollBy(0,$('#'+anchor).getBoundingClientRect().top-delta)}
+if(sub||group)$('#'+id).scrollIntoView();else if(keep){if(anchor)scrollBy(0,$('#'+anchor).getBoundingClientRect().top-delta)}
 else if(ids.includes(id)||carIds.includes(id))$('#'+id).scrollIntoView();else scrollTo(0,0)
 }
 $('#theme').onclick=()=>{localStorage.theme=document.documentElement.classList.toggle('dark')?'dark':'light';wave()}

@@ -1,5 +1,4 @@
 const studyRoutes=['sharp','video-benchmark','sendmessage','iot-apps','can-dataset','iot-delay','can-intervals','medical-gan','metaverse-finance','digital-key-survey']
-const projectRoutes=['project-companion','project-monitoring']
 const studyLinks=[
  'https://arxiv.org/abs/2612.30118','',
  'https://doi.org/10.13089/JKIISC.2025.35.1.119',
