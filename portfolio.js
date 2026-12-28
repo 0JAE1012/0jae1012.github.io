@@ -72,7 +72,7 @@ function disclosures(){return '<section class="page"><h1>'+t('Security disclosur
 ].map(([id,product,en,kr,url,org])=>`<div class="pub"><small>2026.12　 CVE-2026-${id}</small><h3>${product}</h3>${t(en,kr)}<p>${t('Reported by Yeongjae Seo','제보자 서영재')}</p><div class="actions"><a href="https://www.cve.org/CVERecord?id=CVE-2026-${id}">${t('CVE record','CVE 기록')} ↗</a><a href="${url}">${org} ↗</a></div></div>`).join('')+'</section>'}
 const patents=[
 ['2026.11.23','Method for estimating an ECU transmit error counter, recording medium and transmit error counter emulation module','ECU의 전송 오류 카운터를 추정하는 방법, 기록 매체 및 이를 위한 전송 오류 카운터 에뮬레이션 모듈','10-3053832'],
-['2026.09.04','IoT device security testing system, method and recording medium','IoT 기기의 취약점 탐지를 위한 퍼징 시스템, 퍼징 방법 및 이를 수행하는 기록 매체','10-3017221'],
+['2026.09.04','Fuzzing system, fuzzing method and recording medium for detecting vulnerabilities in IoT devices','IoT 기기의 취약점 탐지를 위한 퍼징 시스템, 퍼징 방법 및 이를 수행하는 기록 매체','10-3017221'],
 ['2026.03.18','Automatic IoT packet generation device, method and recording medium','IoT 패킷 자동생성장치, IoT 패킷 자동생성방법 및 이를 수행하는 기록매체','10-2942868']]
 function cv(){
 const awards=[
