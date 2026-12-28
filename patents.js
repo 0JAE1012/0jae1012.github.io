@@ -97,7 +97,7 @@ function bindIot(){
  root.querySelectorAll('.ioRoles p').forEach((el,i)=>el.hidden=i!==Number(b.dataset.role))
  })
  const pos=q('#ioTime'),lag=q('#ioWait'),play=q('.ioPlay')
- let running=false,frame,last=0,prev=-1
+ let running=false,frame,start=0,prev=-1
  function draw(){
  const ms=+pos.value,end=500+1000*lag.value,stage=ms<500?0:ms<end?1:2
  q('.ioClock').textContent=(ms/1000).toFixed(1)+' s'
@@ -114,15 +114,15 @@ function bindIot(){
  }
  play.textContent=running?t('Ⅱ Pause','Ⅱ 정지'):+pos.value===+pos.max?t('↺ Replay','↺ 다시 보기'):t('▶ Play','▶ 재생')
  }
- function stop(){cancelAnimationFrame(frame);running=false;last=0;draw()}
+ function stop(){cancelAnimationFrame(frame);running=false;draw()}
  function tick(now){
  if(!root.isConnected)return
- if(last)pos.value=+pos.value+Math.min(now-last,90)
- last=now
+ pos.value=Math.min(+pos.max,Math.max(0,now-start))
+ 
  if(+pos.value>=+pos.max)return stop()
  draw();frame=requestAnimationFrame(tick)
  }
- play.onclick=()=>{if(running)return stop();if(+pos.value===+pos.max)pos.value=0;running=true;draw();frame=requestAnimationFrame(tick)}
+ play.onclick=()=>{if(running)return stop();if(+pos.value===+pos.max)pos.value=0;start=performance.now()-Number(pos.value);running=true;draw();frame=requestAnimationFrame(tick)}
  pos.oninput=stop
  q('.ioReset').onclick=()=>{pos.value=0;stop()}
  lag.oninput=()=>{q('output[for="ioWait"]').textContent=(+lag.value).toFixed(1)+' s';pos.max=1500+1000*lag.value;pos.value=0;stop()}
