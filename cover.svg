@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+<defs>
+<linearGradient id="base" x2=".95" y2=".6"><stop stop-color="#10256e"/><stop offset=".55" stop-color="#124adc"/><stop offset="1" stop-color="#338cff"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle r="1.2" cx="10" cy="10" fill="#fff" opacity=".34"/></pattern>
+<g id="rings" stroke="#d0eeff" fill="none"><circle r="105" opacity=".75"/><circle r="120" opacity=".5"/><circle r="140" opacity=".45"/><circle r="165" opacity=".4"/><circle r="195" opacity=".35"/><circle r="230" opacity=".35"/><circle r="270" opacity=".3"/><circle r="315" opacity=".25"/></g>
+<path id="signal" d="M-360 0Q-335 -96 -310 0T-260 0T-210 0T-160 0T-110 0T-60 0T-10 0T40 0T90 0T140 0T190 0T240 0T290 0T340 0T390 0" fill="none" stroke="#afffff"/>
+</defs>
+<path fill="url(#base)" d="M0 0H640V400H0Z"/><path fill="url(#grid)" d="M0 0H640V400H0Z"/>
+<g transform="translate(320 200)"><use href="#rings"/><use href="#signal" stroke-width="3"/><use href="#signal" transform="scale(1 -1)" opacity=".65"/><path stroke="#fff" opacity=".65" stroke-dasharray="7 5" d="M-320 0H320"/><circle r="90" fill="#114ae0" stroke="#8fcbff" stroke-width="2"/><path d="M-36 -36L32 32 0 65V-65L32 -32 -36 36" stroke="white" stroke-width="11" fill="none"/></g></svg>
