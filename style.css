@@ -82,3 +82,14 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 @media(max-width:870px){nav{height:auto;flex-wrap:wrap;padding-top:14px;gap:10px 15px}#links{order:4;width:100%;justify-content:space-between;flex-wrap:wrap;height:auto;gap:0 10px}#links a{height:44px;font-size:14px}}
 @media(max-width:540px){.records div{grid-template-columns:1fr;gap:4px}#links{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}#links a{height:38px}.project strong{font-size:23px}.hero{padding-top:30px}}
 @media print{header,footer,.vitae .actions{display:none}html.dark{--text:#101522;--bg:white;--muted:#445166;--line:#ddd}main,.page{width:100%;padding:0;margin:0}body{font-size:11pt}.records div{padding:6px 0;grid-template-columns:120px 1fr}.records{margin-bottom:10px}.vitae h2{break-after:avoid;font-size:17pt;margin-top:16px;padding-bottom:8px}.vitae h1{font-size:26pt}}
+.walkthrough{background:var(--tint);padding:18px;border-radius:12px}
+.walkthrough div,.pubNav{display:flex;gap:8px;flex-wrap:wrap}
+.walkthrough button,.pubNav a{border:1px solid var(--line);background:var(--bg);color:var(--blue);padding:7px 12px;border-radius:8px;font-size:15px}
+.walkthrough button[aria-pressed=true],.pubNav a:hover{background:var(--blue);color:var(--bg)}
+.walkthrough p{margin:18px 0 2px}
+.label small{font:500 18px Arial;color:var(--blue);margin-left:6px}
+.project .intro{display:block;margin-top:12px;color:var(--text);font-size:17px}
+.project .records{margin:14px 0}
+.project .records dt{color:var(--blue);font-weight:bold}
+.project .records div:last-child{border-bottom:none}
+@media(max-width:540px){.walkthrough button{padding:6px 8px;font-size:14px}.walkthrough{padding:12px}.walkthrough div{gap:5px}}

@@ -1,0 +1,42 @@
+const patentRoutes=['patent-ecu','patent-iot','patent-packets']
+function patentIndex(full=false){
+ const names=[t('Reading an ECU’s error history from CAN','CAN 신호로 ECU의 전송 오류를 추정하는 법'),t('Three roles in an IoT safety test','IoT 안전성 시험에 필요한 세 가지 역할'),t('Which app actions send a packet?','앱에서 어떤 동작이 패킷을 만들까?')]
+ return sectionTitle(full?'Granted Korean patents (3)':'Patent notes',full?'국내 등록 특허 3건':'특허 연구 노트')+recordList(patents.map(([date,en,kr,n],i)=>{
+ const label=`<a href="#${patentRoutes[i]}">${full?t(en,kr):names[i]} →</a><br><small>${t('Granted','등록')} KR ${n}</small>`
+ return [date,label,label]}))
+}
+function patentNote(index){
+ const [date,en,kr,num]=patents[index],url='https://patents.google.com/patent/KR'+num.replace('-','')+'B1/'+t('en','ko')
+ const data=[
+ {title:t('Can we estimate an ECU’s error counter from the bus?','CAN 신호만으로 ECU의 전송 오류를 추정할 수 있을까?'),
+ lead:t('A vehicle’s control units share a CAN bus, but each maintains its own transmit error counter (TEC). The device in this patent listens to the shared bus and keeps an external estimate for each transmitter.','차량 안의 여러 전자제어장치(ECU)는 하나의 CAN 버스를 공유하지만 전송 오류 카운터(TEC)는 각자 관리합니다. 이 특허의 모듈은 공통 배선에서 관찰한 신호로 각 송신기의 카운터를 따로 추정합니다.'),
+ figs:[[1,'tec1.png',1148,436,t('ECUs A and B share two bus lines with the observation module (200).','ECU A와 B가 연결된 두 신호선에 에뮬레이션 모듈(200)도 연결됩니다.')],[2,'tec2.png',581,231,t('Block 201 initializes the tracking state. Block 203 classifies incoming frames.','초기 설정부(201)가 추정에 필요한 기준과 표를 준비하고 프레임 감지부(203)가 신호를 구분합니다.')],[3,'tec3.png',1471,182,t('The identifier field in a data frame helps associate traffic with a transmitter using a known mapping.','데이터 프레임의 식별자를 미리 준비한 대응표와 비교하면 어느 ECU의 전송인지 판단하는 데 도움이 됩니다.')],[4,'tec4.png',933,182,t('Two forms of error flag. An error frame alone does not name the transmitting ECU.','두 종류의 오류 플래그입니다. 오류 프레임 자체에는 송신 ECU의 이름이 담겨 있지 않습니다.')]],
+ steps:[[t('Observe','관찰'),t('The module observes bus traffic without reading an ECU’s internal registers.','모듈은 ECU 내부 레지스터를 직접 읽지 않고 버스의 신호를 관찰합니다.')],[t('Associate','대응'),t('The module uses the frame context and identifier mapping to track the relevant ECU.','프레임의 맥락과 식별자 대응표를 함께 사용해 추정 대상 ECU를 구분합니다.')],[t('Update','갱신'),t('The module updates the relevant entry in its table as transmission outcomes accumulate.','전송 결과와 오류 발생 기록을 바탕으로 해당 ECU의 추정값을 갱신합니다.')]],
+ end:t('One shared bus does not imply one shared counter. A useful validation compares each estimated trace with the corresponding ECU’s internal log over the same time window.','같은 버스를 쓴다고 카운터까지 같은 것은 아닙니다. 추정이 얼마나 잘 맞는지 확인하려면 같은 시간 구간에서 ECU별 내부 기록과 추정값의 변화를 각각 비교해야 합니다.')},
+ {title:t('What does an IoT safety test observe?','스마트홈 기기의 동작은 어디에서 확인할까?'),
+ lead:t('Imagine switching on a lamp from your phone. The app can show “on” before the room lights up. To describe the outcome, we need to distinguish what the user requested, what the app displayed and what the device did.','스마트폰으로 조명을 켰는데 화면의 스위치만 켜지고 방은 여전히 어둡다고 가정해 볼까요? 이 상황을 설명하려면 사용자의 요청, 앱이 표시한 상태, 기기의 실제 동작을 구분해야 합니다.'),
+ figs:[[1,'iot.png',688,601,t('The patent’s system diagram places the device (1), user terminal (3) and test apparatus (100) on three corners of a network.','특허의 구성도에는 IoT 기기(1), 사용자 단말기(3), 퍼징 장치(100)가 각각 표시되어 있습니다. 화살표는 구성 요소 사이의 통신 관계입니다.')]],
+ steps:[[t('Phone','단말기'),t('The phone runs the companion app. Its display records the state the app reports to the user.','단말기(3)는 기기 제어 앱을 실행합니다. 화면에 나타나는 것은 앱이 사용자에게 알려 주는 상태입니다.')],[t('Device','기기'),t('The lamp is the device. Its physical state answers whether the intended action actually took place.','조명은 IoT 기기(1)에 해당합니다. 실제로 불이 켜졌는지가 사용자가 기대한 동작의 기준입니다.')],[t('Test system','시험 장치'),t('The test apparatus is separate from the phone and device in the diagram. Its role is to assess whether the device continues to behave reliably under test.','도면에서 퍼징 장치(100)는 단말기, 기기와 구분됩니다. 기기가 시험 중에도 안정적으로 동작하는지 평가하는 역할입니다.')]],
+ end:t('Fuzzing evaluates how software handles unexpected inputs. In the lamp example, a difference between the display and the lamp could simply be a delayed update. A discrepancy alone does not establish a vulnerability.','퍼징은 예상 범위를 벗어난 입력을 소프트웨어가 어떻게 처리하는지 살펴보는 시험입니다. 조명 예시에서 화면과 실제 동작이 어긋난 이유는 단순한 상태 갱신 지연일 수도 있습니다. 이 차이만으로 취약점이라고 판단할 수는 없습니다.')},
+ {title:t('Which app actions send a packet?','앱에서 어떤 동작이 패킷을 만들까?'),
+ lead:t('Opening a menu and changing a thermostat setting both change the screen. Only one may require the phone to contact another device. The invention connects visible app actions with observed network activity.','설정 메뉴를 열 때도, 희망 온도를 바꿀 때도 화면이 바뀝니다. 두 동작 모두 기기와 통신해야 할까요? 이 특허는 앱에서 일어난 동작과 그때 관찰된 네트워크 통신을 연결합니다.'),
+ figs:[[1,'app1.png',1372,1197,t('The phone (3) runs the app. The automation device (100) observes how it communicates with the IoT device (1).','단말기(3)가 앱을 실행합니다. 자동생성장치(100)는 앱을 통한 IoT 기기(1) 제어 과정에서 통신을 관찰합니다.')],[2,'app2.jpg',815,601,t('The four blocks connect screen recognition, interaction and traffic observation.','통신부, 식별부, UI 트래버싱부, 패킷 스니퍼가 화면 인식과 동작, 통신 관찰을 연결합니다.')],[3,'app3.jpg',834,601,t('The incoming screen image and the outgoing action are distinct. Screen elements have a type and position.','단말기에서 받은 화면 이미지와 단말기로 보내는 동작을 구분해 보세요. 화면 요소마다 종류와 위치가 있습니다.')],[6,'app6.jpg',1015,601,t('In this example, events 1 and 4 lead to communication. Events 2 and 3 do not.','이 예에서 1번과 4번은 통신으로 이어집니다. 2번과 3번은 화면 동작에 그칩니다.')]],
+ steps:[[t('Screen','화면'),t('The system identifies controls and text in the current screen image.','현재 화면 이미지에서 버튼이나 텍스트 같은 요소와 그 위치를 구분합니다.')],[t('Action','동작'),t('The app responds to an interaction. The system records how the screen changes.','앱이 화면 동작에 반응하면 화면이 어떻게 바뀌었는지 기록합니다.')],[t('Traffic','통신'),t('A record links the action with any observed network traffic. Some actions stay local.','동작에 따라 통신이 발생했는지 기록합니다. 일부 동작은 앱 안에서 끝납니다.')]],
+ end:t('Here, generation means letting the companion app produce its own traffic. The useful result is a record of which interactions were associated with communication. Background updates can coincide with the same action, so timing alone does not establish cause.','여기서 자동생성은 앱 자체가 동작에 따라 통신하도록 한다는 뜻입니다. 어떤 화면 동작에서 통신이 관찰됐는지 연결한 기록이 남습니다. 백그라운드 갱신도 같은 시점에 일어날 수 있어 시간만으로 인과관계를 단정할 수는 없습니다.')}
+ ][index]
+ const figAt=([n,path,w,h,label])=>`<figure class="paperFig"><button class="enlarge" aria-label="${t('Enlarge figure ','도면 확대 ')}${n}"><img loading="lazy" width="${w}" height="${h}" style="height:auto;max-width:${Math.min(w,655)}px;margin:auto" src="patents/${path}" alt="${label}"><span aria-hidden="true">⤢</span></button><figcaption><b>${t('Fig. ','도 ')}${n}</b>　${label}</figcaption></figure>`
+ return `<div class="layout"><aside><strong>${t('Patent notes','특허 연구 노트')}</strong>${patentRoutes.map((r,i)=>`<a href="#${r}" class="${i===index?'blue':''}">${[t('ECU error counters','ECU 오류 카운터'),t('IoT safety tests','IoT 안전성 시험'),t('IoT packet generation','IoT 패킷 자동생성')][i]}</a>`).join('')}<a href="#patents">← ${t('All patents','전체 특허')}</a></aside>
+ <article class="page patent"><div class="meta"><b>KR ${num}</b>${date}</div><h1>${data.title}</h1><p>${data.lead}</p>${figAt(data.figs[0])}
+ <h2>${index===1?t('Explore the three roles','구성 요소별 역할'):t('How it works','동작 원리')}</h2>
+ <section class="walkthrough"><div>${data.steps.map(([s],i)=>`<button aria-pressed="${!i}">${i+1}　${s}</button>`).join('')}</div>${data.steps.map(([,body],i)=>`<p ${i?'hidden':''}>${body}</p>`).join('')}</section>
+ ${data.figs.slice(1).map(figAt).join('')}<h2>${t('Reading the result','결과를 해석할 때')}</h2><p>${data.end}</p>
+ <h2>${t('Patent record','등록공보')}</h2><p>${t(en,kr)}</p><p class="credit">${t('Original drawings from','도면 출처')} KR ${num} B1${index===1?' (PatSnap)':''}. ${t('Explanations and examples are written for this note.','해설과 사례는 이 글을 위해 별도로 작성했습니다.')}</p>
+ <div class="actions"><a href="${url}">${t('Patent text','명세서 원문')} ↗</a>${index===1?'<a href="https://eureka.patsnap.com/patent/KR103017221B1">PatSnap ↗</a>':'<a href="https://patentimages.storage.googleapis.com/'+(index===0?'d1/37/46/d3cae0a373f64b/KR103053832B1':'18/e9/7e/64e7768c21ca39/KR102942868B1')+'.pdf">PDF ↗</a>'}<a href="#patents">${t('All patents','전체 특허')} →</a></div></article></div>`
+}
+function patentControls(){
+ const segment=document.querySelectorAll('.walkthrough button')
+ segment.forEach((button,i)=>button.onclick=()=>{
+ segment.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('.walkthrough p').forEach((p,j)=>p.hidden=i!==j)
+ })
+}
