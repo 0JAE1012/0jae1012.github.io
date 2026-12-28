@@ -123,3 +123,45 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .ioStatus{margin:14px 0;padding:14px;background:#1c3254;border-radius:9px;font-size:16px}
 .ioDemo small{display:block;color:#c1cfe3;line-height:1.55}
 @media(max-width:540px){.ioRow{font-size:14px;gap:7px}.ioRoles button{flex:auto}.ioDemo svg text{font-size:24px}}
+
+/* Figure guides and interactive comparisons */
+.explore{margin:22px 0 34px;min-width:0}
+.explore small{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+.exButtons,.exLine,.exTop,.exSplit{display:flex;align-items:center;gap:9px}
+.exButtons{flex-wrap:wrap;margin:12px 0}
+.exButtons button{font-size:15px;padding:7px 13px;border-radius:8px;background:var(--bg);color:var(--blue);border:1px solid var(--line)}
+.exButtons button:hover{border-color:var(--blue)}
+.exButtons button[aria-pressed=true]{color:var(--bg);background:var(--blue);border-color:var(--blue)}
+.exRead{background:var(--tint);padding:16px 18px;border-radius:10px;font-size:16px;line-height:1.65;margin:12px 0}
+.exMap{position:relative;margin:auto;background:white;border:6px solid white;box-shadow:0 0 0 1px var(--line);border-radius:8px}
+.exMap img{display:block;width:100%;height:auto}
+.exSpot{position:absolute;border:2px dashed #2765c9;border-radius:6px;background:#195ee808}
+.exSpot:hover,.exSpot[aria-pressed=true]{border:3px solid #1559e6;box-shadow:0 0 0 2px #fff9;background:#4991ff28}
+.exSpot:focus-visible{outline:3px solid #d45a12;outline-offset:2px}
+.paperFig .exZoom{display:inline-block;width:auto;padding:4px 9px;margin-left:9px;background:var(--tint);color:var(--blue);font-size:14px}
+.exZoom img{display:none}
+.exRowMark{position:absolute;left:2%;right:2%;border:2px solid #2864ee;background:#2c63d920;border-radius:4px;pointer-events:none;transition:top .25s}
+.exScene{background:#101e37;color:#f1f7ff;border-radius:16px;padding:clamp(12px,3vw,26px);font-variant-numeric:tabular-nums}
+.exScene svg{display:block;width:100%;margin:8px auto}
+.exScene svg text{font:500 19px Arial,sans-serif;fill:#dbeaff;text-anchor:middle}
+.exScene svg g circle{stroke:#6898cd;stroke-width:2;fill:#1b3554}
+.exScene svg g.active circle{stroke:#58f2d4;fill:#15554f}
+.exScene svg g.active text,.exScene .exDot{fill:#64f8d9}
+.exTop{justify-content:space-between;color:#61e8d4}
+.exNarrate{margin:14px 0 10px;padding:15px;background:#1d3250;border-radius:10px;font-size:16px}
+.exScene small{color:#bfcee5;font-size:13px}
+.exLine,.exSplit{justify-content:space-between;font-size:15px}
+.exLine button{color:#74eed9}
+.exLine input,.exSplit input{min-width:0;flex:1;accent-color:#4ed7bf}
+.exSplit input{accent-color:var(--blue)}
+.exPlot{background:var(--tint);padding:15px;border-radius:12px}
+.exPlot>div{display:grid;grid-template-columns:65px minmax(0,1fr) 73px;gap:9px;align-items:center;margin:9px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.exPlot>div>div{background:var(--line);border-radius:4px}
+.exPlot b{text-align:right}
+.exPlot i{display:block;background:var(--blue);height:13px;border-radius:4px;transition:width .32s}
+.exWipe{position:relative;aspect-ratio:308/96;overflow:hidden;border-radius:10px;background:var(--tint);margin-bottom:12px}
+.exWipe img{position:absolute;width:100%;height:100%;inset:0}
+.exWipe img+img{clip-path:inset(0 0 0 var(--split))}
+.exWipe i{position:absolute;inset:0 auto 0 var(--split);border-left:2px solid white;box-shadow:0 0 4px #0009}
+@media(max-width:540px){.exButtons button{padding:6px 9px;font-size:14px}.exButtons{gap:6px}.exSpot{border-width:1px}.exSpot[aria-pressed=true]{border-width:2px}.exLine{font-size:14px}.exPlot{padding:10px}.exScene svg text{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.exPlot i,.exRowMark{transition:none}}
