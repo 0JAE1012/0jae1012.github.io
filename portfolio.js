@@ -84,7 +84,19 @@ function projectStories(){return ko?[
 function projects(index=-1){
  const stories=projectStories(),name=i=>t(projectData[i][1],projectData[i][2]),meta=i=>t(projectData[i][3],projectData[i][4]).replace(' · ',' | ').split(' | '),role=i=>meta(i).at(-1),org=i=>meta(i).slice(0,-1).join(' / '),label=i=>stories[i].length===1?t('Goal and role','연구 목표와 역할'):'STAR'
  const row=i=>`<a class="prLink" href="#${projectRoutes[i]}"><small>${projectData[i][0]}　${org(i)}</small><strong>${name(i)}</strong><span>${role(i)}　<i>${label(i)}</i></span></a>`
- if(index<0)return `<section class="page pr"><h1>${t('Projects','연구 과제')}</h1>${sectionTitle('Research stories','연구 수행과 성과')}${projectData.map((_,i)=>stories[i].length>1?row(i):'').join('')}${sectionTitle('Research goals and roles','연구 목표와 참여 역할')}${projectData.map((_,i)=>stories[i].length===1?row(i):'').join('')}</section>`
+ if(index<0){
+  const groups=new Map()
+  projectData.forEach(([period],i)=>{
+   const year=period.match(/^(?:RS-)?(\d{4})/)?.[1]||''
+   if(!groups.has(year))groups.set(year,[])
+   groups.get(year).push(i)
+  })
+  const sections=[...groups.keys()].sort().reverse().map(year=>{
+   const items=groups.get(year)
+   return `<h2 class="label">${year||t('Undated','연도 미상')}<small>${items.length}${t(items.length===1?' project':' projects','건')}</small></h2>${items.map(row).join('')}`
+  }).join('')
+  return `<section class="page pr"><h1>${t('Projects','연구 과제')}</h1><div class="prInfo">${t('Grouped by start year. Projects without dates use the year in their RS identifier.','과제 시작 연도별로 정리했습니다. 수행 기간이 없는 과제는 과제번호(RS)에 적힌 연도를 기준으로 묶었습니다.')}</div>${sections}</section>`
+ }
  const i=index,[q,...steps]=stories[i],brief=!steps.length
  const refs={
  10:[['https://protocol.korea.ac.kr/research/projects-funding',t('Korea University','고려대학교 연구과제 소개')]],
