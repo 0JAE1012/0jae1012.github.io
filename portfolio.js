@@ -1,0 +1,78 @@
+const WACV='https://wacv.thecvf.com/Conferences/2027/AcceptedPapers'
+const sharp='SHARP: Stealthy Adversarial Road Patch Attack on Monocular Depth Estimation'
+const navItems=[['','Home','홈'],['publications','Publications','논문'],['projects','Projects','과제'],['disclosures','Disclosures','제보'],['cv','CV','이력'],['about','About','소개']]
+function sectionTitle(en,kr){return '<h2 class="label">'+t(en,kr)+'</h2>'}
+function recordList(items){return '<dl class="records">'+items.map(([year,en,kr])=>'<div><dt>'+year+'</dt><dd>'+t(en,kr)+'</dd></div>').join('')+'</dl>'}
+function highlights(){return sectionTitle('Recent highlights','최근 소식')+recordList([
+['2026.12','<a href="#disclosures">Two public disclosures</a> in Apache NimBLE and Osmocom libosmocore.','Apache NimBLE과 Osmocom libosmocore의 <a href="#disclosures">취약점 제보 2건 공개</a>'],
+['WACV 2027','<a href="#publications">SHARP</a>, our study of monocular depth estimation, was accepted.','단안 깊이 추정 연구 <a href="#publications">SHARP</a> 채택'],
+['2026.10','Director’s Award, National Security Research Institute, for our video recognition benchmark.','비디오 인식 모델 벤치마킹 연구로 국가보안기술연구소 소장상 수상'],
+['2026.09','Second <a href="#patents">IoT patent</a> granted in Korea.','국내 <a href="#patents">IoT 특허</a> 두 번째 등록']
+])}
+function morePapers(){
+const papers=[
+['WACV 2027',sharp,sharp,'Co-author · Accepted','공저자 | 채택',WACV],
+['KIISC 2026', 'Benchmarking Adversarial Attacks on Video Recognition Models','비디오 인식 모델에 대한 적대적 공격 벤치마킹','Co-author · Winter Conference · NSR Director’s Award','공저자 | 동계학술대회 | 국가보안기술연구소 소장상'],
+['2025','Identifying SendMessage in IoT Companion Apps for Device Security Analysis','IoT 장치 보안 취약점 분석을 위한 IoT Companion App 기반 SendMessage 식별 방법론','First author · Journal of the Korea Institute of Information Security & Cryptology, 35(1), 119–134 · Related master’s thesis','제1저자 | 한국정보보호학회 논문지 35권 1호, 119–134쪽 | 석사학위 연구'],
+['MobiSec 2023','Blackbox Fuzzing Approach in Obfuscated Apps for IoT Devices',null,'First author','제1저자'],
+['MobiSec 2023','A New Attack Dataset for CAN Intrusion Detection Systems',null,'Co-author · Best Poster Award','공저자 | 최우수 포스터상'],
+['KIISC 2023','A Survey of Delay Attacks on IoT Devices','IoT 장비에 대한 Delay Attack 동향 분석','First author · Summer Conference · Outstanding Paper','제1저자 | 하계학술대회 | 우수논문상'],
+['KIISC 2022','Intrusion Detection Using CAN Frame Intervals','CAN 프레임 간격 기반 침입 탐지 방법론','Co-author · Winter Conference · Outstanding Paper','공저자 | 동계학술대회 | 우수논문상'],
+['KIPS 2022','GAN-Based Data Augmentation for Imbalanced Medical Data','의료 데이터 불균형 문제 해결을 위한 생성적 적대 신경망 기반 데이터 증강','Co-author · Fall Conference · Outstanding Paper','공저자 | 추계학술대회 | 우수논문상'],
+['2022','Financial Service Security Threats in the Metaverse','메타버스 환경에서 금융서비스 보안 위협 연구','Co-author · Korea Convergence Security Association · Encouragement Award','공저자 | 한국융합보안학회 하계학술대회 | 장려상']]
+return sectionTitle('Other publications and accepted papers','국내 논문 및 학술대회 발표와 채택 논문')+papers.map(([v,en,kr,r,k,url])=>`<div class="pub"><small>${v}</small><h3>${t(en,kr||en)}</h3>${t(r,k)}${url?'<div class="actions"><a href="'+url+'">'+t('Acceptance list','채택 목록')+' ↗</a></div>':''}</div>`).join('')+t('<p class="credit">Korean titles are translated for this page.</p>','')
+}
+function projects(){
+const data=[
+['2026.09 – 2029.08','Reference signal security in mobile networks','이동통신 무선 접속 네트워크의 기준 신호 보안','National Research Foundation of Korea · Research team member','한국연구재단 | 참여연구자','Study how radio networks can protect the reference signals used for synchronization and positioning.','무선 접속 네트워크의 시간 동기화와 측위에 쓰이는 기준 신호의 신뢰성을 연구합니다.'],
+['2026.06 – 2028.12','Deepfake prevention and visual AI','딥페이크 억제와 영상 인식 보안','Korea Internet & Security Agency · Co-author','한국인터넷진흥원 | 공동 연구','We compared video recognition models under different inference precisions on edge hardware. The results showed why benchmarks should reflect how a model is deployed.','엣지 장비에서 추론 정밀도에 따라 비디오 인식 모델의 평가 결과가 어떻게 달라지는지 비교했습니다. 실제 배포 조건을 반영하는 벤치마크의 필요성을 확인했습니다.','publications','Video recognition benchmark and SHARP','비디오 인식 모델 벤치마킹 및 SHARP'],
+['2026.05 – 2026.12','Automotive digital key protocols','자동차 디지털 키 서비스 보안 프로토콜','KIISC Cryptography Research Group · Researcher','한국정보보호학회 암호연구회 | 연구 참여','I studied the digital key lifecycle from owner pairing to vehicle access and compared the roles of BLE, UWB and NFC.','소유자 등록부터 차량 접근까지 디지털 키의 동작을 검토하고 BLE, UWB, NFC가 각 단계에서 맡는 역할을 비교했습니다.'],
+['2026.05 – 2026.12','Smart key benchmarking','차량 스마트키 보안 벤치마킹','Hyundai Motor Company · Technical lead','현대자동차 | 실무책임자','Vehicle features differed across manufacturers. I designed common evaluation procedures and a consistent way to document results for each feature.','제조사마다 스마트키 기능이 달라 비교 기준이 필요했습니다. 기능별 평가 절차와 장비 구성을 설계하고 결과 기록 양식을 통일했습니다.'],
+['2025.05 – 2025.12','Digital Key 2 service security','안전한 디지털 키 2 서비스 구현','Hyundai Motor Company · Technical lead','현대자동차 | 실무책임자','I mapped security goals to CCC Digital Key Release 3 requirements and translated implementation choices into a review checklist for developers.','보안 목표를 CCC Digital Key Release 3의 요구사항과 연결했습니다. 구현에 따라 달라지는 항목을 구분해 개발자가 확인할 수 있는 점검표로 정리했습니다.','publications','Keyless entry survey','차량 키리스 엔트리 종합 연구'],
+['2023.02 – 2024.11','Smart home companion apps','스마트홈 IoT 기기 보안과 컴패니언 앱','KIISC · Researcher','한국정보보호학회 | 연구 참여','I combined UI recognition and text recognition to connect app interactions to device communication. This work contributed to two patents and my master’s research.','화면 객체 인식과 문자 인식을 결합해 앱 동작과 기기 통신의 관계를 분석했습니다. 석사 연구와 국내 등록 특허 2건으로 이어졌습니다.','patents','IoT patents','IoT 특허'],
+['2023.01 – 2023.12','Smart home monitoring','스마트홈 서비스 모니터링','Ministry of Science and ICT · Researcher','과학기술정보통신부 | 참여연구자','I aligned Wi-Fi and Bluetooth observations with app events so we could study a single user action across several devices.','여러 기기를 거치는 한 번의 사용자 동작을 추적할 수 있도록 앱 이벤트와 Wi-Fi 및 Bluetooth 관측 기록을 시간순으로 정리했습니다.'],
+['2022.07 – 2022.10','In-vehicle intrusion detection','차량 내부 네트워크 침입 탐지','Hallym University · Researcher','한림대학교 SW중심사업단 | 연구 참여','I evaluated a Random Forest classifier using CAN identifiers and frame intervals. Combining both features yielded the best AUC among the tested combinations.','CAN ID와 프레임 간격을 이용해 Random Forest 분류기를 평가했습니다. 실험한 특징 조합 중 두 정보를 함께 사용했을 때 AUC가 가장 높았습니다.','publications','CAN research','CAN 관련 논문']]
+return `<section class="page"><h1>${t('Projects','연구 과제')}</h1>${data.map(([date,en,kr,role,krole,body,kbody,link,name,kname],i)=>`<details class="project" ${i===0?'open':''}><summary><small>${date}</small><strong>${t(en,kr)}</strong><span>${t(role,krole)}</span></summary><p>${t(body,kbody)}</p>${link?'<a class="blue" href="#'+link+'">'+t(name,kname)+' →</a>':''}</details>`).join('')}
+${sectionTitle('Additional research programs','그 외 참여 연구과제')}
+${recordList([['IITP','Unmanned systems security, V2X wireless security and graduate training in convergence security','무인이동체 공통 핵심 보안기술, V2X 무선통신 보안 및 융합보안대학원'],['KIAT','Automotive security workforce development','미래차 보안 시스템 전문인력 양성'],['NRF','Autonomous vehicle security, foundational research and digital forensics for control attribution','자율주행 차량 보안기술과 기초연구실 및 제어 주체 판별을 위한 디지털 포렌식']])}</section>`
+}
+function disclosures(){return '<section class="page"><h1>'+t('Security disclosures','취약점 제보')+'</h1>'+[
+['125428','Apache NimBLE','Bluetooth LE Audio memory safety','Bluetooth LE Audio 메모리 안전성','https://openwall.com/lists/oss-security/2026/12/22/16','Apache'],
+['159424','Osmocom libosmocore','Memory safety in GSUP decoding','GSUP 디코딩 과정의 메모리 안전성','https://gerrit.osmocom.org/c/libosmocore/+/44496','Osmocom']
+].map(([id,product,en,kr,url,org])=>`<div class="pub"><small>2026.12　 CVE-2026-${id}</small><h3>${product}</h3>${t(en,kr)}<p>${t('Reported by Yeongjae Seo','제보자 서영재')}</p><div class="actions"><a href="https://www.cve.org/CVERecord?id=CVE-2026-${id}">${t('CVE record','CVE 기록')} ↗</a><a href="${url}">${org} ↗</a></div></div>`).join('')+'</section>'}
+function cv(){
+const patents=[
+['2026.09','IoT device security testing system, method and recording medium','IoT 기기의 취약점 탐지를 위한 퍼징 시스템, 퍼징 방법 및 이를 수행하는 기록 매체','10-3017221'],
+['2026.03','Automatic IoT packet generation device, method and recording medium','IoT 패킷 자동생성장치, IoT 패킷 자동생성방법 및 이를 수행하는 기록매체','10-2942868'],
+['2023','ECU transmit error counter estimation and emulation','ECU의 전송 오류 카운터를 추정하는 방법, 기록 매체 및 이를 위한 전송 오류 카운터 에뮬레이션 모듈','10-2023-0157552']]
+const awards=[
+['2026.10','National Security Research Institute Director’s Award, KIISC Winter Conference','한국정보보호학회 동계학술대회 국가보안기술연구소 소장상'],
+['2026.08','Doctoral Excellence Scholarship in Science and Engineering, Ministry of Science and ICT','과학기술정보통신부 박사우수 이공계 장학생 선발'],
+['2025.12','Top Excellence Award, KAIST student competition on countering misinformation','KAIST 허위정보 대응 아이디어 대학생 공모전 최우수상'],
+['2023','Best Poster Award, MobiSec','MobiSec 최우수 포스터상'],
+['2023.06','Outstanding Paper Award, KIISC Summer Conference','한국정보보호학회 하계학술대회 우수논문상'],
+['2023.02','Gangwon Provincial Governor’s Commendation','강원도지사상 졸업식 표창'],
+['2022.11','Outstanding Paper Awards, KIISC Winter Conference and KIPS Fall Conference','한국정보보호학회 동계학술대회 및 한국정보처리학회 추계학술대회 우수논문상 각 1건'],
+['2022.11','Grand Prize, Hallym Open Source Web Development Hackathon','한림대학교 오픈소스 웹 개발 해커톤 대상'],
+['2022','Encouragement Award, Korea Convergence Security Association Summer Conference','한국융합보안학회 하계학술대회 장려상'],
+['2021.11','Encouragement Award, Gangwon Cybersecurity Competition','제1회 강원 사이버보안 경시대회 장려상']]
+return `<section class="page vitae"><h1>${t('Yeongjae Seo','서영재')}</h1><div class="actions"><a href="#patents">${t('Patents','특허')}</a><a href="#awards">${t('Awards','수상')}</a><a href="#skills">${t('Skills','기술')}</a><button id="printCV">${t('Print CV / Save PDF','인쇄 / PDF 저장')}</button></div>
+${sectionTitle('Education','학력')}
+${recordList([['2025.09 –','PhD student in AI Convergence Security, Soongsil University','숭실대학교 일반대학원 AI융합보안학과 박사과정'],['2023 – 2025','MS in Software, Automotive Software Security, Soongsil University','숭실대학교 소프트웨어학과 자동차소프트웨어보안전공 석사'],['2019 – 2023','BS in Contents IT, double major in Big Data, Hallym University. Nanodegree in cybersecurity assessment and analysis.','한림대학교 콘텐츠IT 전공 및 빅데이터 복수전공 학사. 사이버보안진단분석 나노디그리 이수']])}
+${sectionTitle('Experience','경력')}
+${recordList([['2025.04 – 08','Researcher, Soongsil University','숭실대학교 연구원'],['2021 – 2023','Undergraduate researcher, Hallym University','한림대학교 학부연구생'],['2021 – 2022','Assistant instructor, SLI Lifelong Education Institute','에스엘아이평생교육원 보조강사'],['2020 – 2021','Digital supporter, Korea Productivity Center','한국생산성본부 디지털서포터즈']])}
+<div id="patents">${sectionTitle('Korean patents','국내 특허')}${recordList(patents.map(([y,en,kr,n],i)=>[y,en+'<br><small>'+(i===2?'Application':'Granted')+' · KR '+n+'</small>',kr+'<br><small>'+(i===2?'출원':'등록')+' '+n+'</small>']))}</div>
+<div id="awards">${sectionTitle('Awards and scholarships','수상 및 장학')}${recordList(awards)}</div>
+<div id="skills">${sectionTitle('Technical skills','연구 기술')}${recordList([
+['Wireless','Bluetooth, UWB, Wi-Fi and CAN measurement, phase and timing analysis with Wireshark, tcpdump and Python','Bluetooth, UWB, Wi-Fi, CAN 측정 및 위상과 시간 분석. Wireshark, tcpdump, Python 활용'],
+['Software','Python for data analysis and automation, C for firmware, Java and JavaScript for application analysis','Python 데이터 분석 및 자동화, C 펌웨어, Java와 JavaScript 앱 분석'],
+['Systems','Linux, Windows, Docker, Android, ADB and Frida','Linux, Windows, Docker, Android, ADB 및 Frida'],
+['Workflow','Notion, Slack, Trello, Excel, Word and PowerPoint','Notion, Slack, Trello, Excel, Word 및 PowerPoint']])}</div>
+${sectionTitle('Training','교육 이수')}${recordList([
+['2026.01','ISO/IEC 27017 and 27018 cloud security and privacy, BSI Korea','BSI Korea 클라우드 보안 및 개인정보보호 ISO/IEC 27017 및 27018'],
+['2025.02','Automotive cybersecurity and UN regulations','차량 사이버보안 및 UN Regulation'],
+['2024.08','CANoe and CANalyzer measurement and analysis, Vector Korea','벡터코리아 CANoe 및 CANalyzer 측정과 분석'],
+['2024.01','Automotive SPICE requirements development and management, Hancom Academy','한컴아카데미 Automotive SPICE 요구사항 개발 및 관리'],
+['2023.09 – 10','IoT security and incident response, KISIA','한국정보보호산업협회 IoT 해킹, 취약점 및 대응 과정']])}
+<div class="actions"><a href="#publications">${t('Publications','논문 목록')} →</a><a href="#projects">${t('Projects','연구 과제')} →</a><a href="#disclosures">${t('Disclosures','취약점 제보')} →</a></div></section>`
+}

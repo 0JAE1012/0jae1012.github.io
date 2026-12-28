@@ -70,3 +70,15 @@ dialog div{display:flex;justify-content:space-between;margin-bottom:12px}dialog 
 .sim small{display:block;color:#bccbe3;font-size:13px}
 article .credit{font-size:14px}article .credit a{text-decoration:underline}
 @media(max-width:500px){.sim svg text{font-size:21px}.step{font-size:14px}.controls{gap:8px}.enlarge{padding:3px}}
+.records{margin:0 0 42px}.records div{display:grid;grid-template-columns:145px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.records dd{margin:0}.records dt,.project small,.pub small,.records small{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.records a,.project[open] strong{color:var(--blue)}.records a:hover{text-decoration:underline}
+.project{margin:0;padding:24px 0;border-bottom:1px solid var(--line)}.project summary{display:block;position:relative;padding-right:32px;color:var(--muted);list-style:none}.project summary::-webkit-details-marker{display:none}
+.project summary:after{content:'+';position:absolute;right:3px;top:20%;color:var(--blue);font-size:28px}.project[open] summary:after{content:'−'}
+.project strong{display:block;color:var(--text);font:normal 27px/1.3 Georgia,serif;margin:5px 0}.project summary:hover strong{color:var(--blue)}
+.project span{font-size:16px}.page .pub h3{font-size:25px;line-height:1.32}
+.vitae h2,.page .label{margin-bottom:0;font-size:28px}.actions button{font-weight:inherit}
+@media(max-width:1020px){nav{gap:14px}#links{gap:17px}}
+@media(max-width:870px){nav{height:auto;flex-wrap:wrap;padding-top:14px;gap:10px 15px}#links{order:4;width:100%;justify-content:space-between;flex-wrap:wrap;height:auto;gap:0 10px}#links a{height:44px;font-size:14px}}
+@media(max-width:540px){.records div{grid-template-columns:1fr;gap:4px}#links{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}#links a{height:38px}.project strong{font-size:23px}.hero{padding-top:30px}}
+@media print{header,footer,.vitae .actions{display:none}html.dark{--text:#101522;--bg:white;--muted:#445166;--line:#ddd}main,.page{width:100%;padding:0;margin:0}body{font-size:11pt}.records div{padding:6px 0;grid-template-columns:120px 1fr}.records{margin-bottom:10px}.vitae h2{break-after:avoid;font-size:17pt;margin-top:16px;padding-bottom:8px}.vitae h1{font-size:26pt}}
