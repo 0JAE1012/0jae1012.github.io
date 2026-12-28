@@ -30,6 +30,7 @@ function patentNote(index){
  <h2>${index===1?t('Explore the three roles','구성 요소별 역할'):t('How it works','동작 원리')}</h2>
  <section class="walkthrough"><div>${data.steps.map(([s],i)=>`<button aria-pressed="${!i}">${i+1}　${s}</button>`).join('')}</div>${data.steps.map(([,body],i)=>`<p ${i?'hidden':''}>${body}</p>`).join('')}</section>
  ${data.figs.slice(1).map(figAt).join('')}<h2>${t('Reading the result','결과를 해석할 때')}</h2><p>${data.end}</p>
+ ${index===1?`<div class="actions"><a href="#project-monitoring">${t('Project — Smart home service monitoring','관련 과제 — 안전한 스마트홈 IoT 서비스를 위한 취약점 모니터링 연구')} →</a><a href="#iot-delay">${t('IoT delay survey','IoT 지연 동향 논문')} →</a></div>`:index===2?`<p class="credit">${t('Funding listed in the patent — Robust AI and distributed attack detection for edge AI security','등록공보에 기재된 지원 과제 — 엣지 AI 보안을 위한 Robust AI 및 분산 공격탐지기술 개발')} (2021-0-00511-003)</p>`:''}
  <h2>${t('Patent record','등록공보')}</h2><p>${t(en,kr)}</p><p class="credit">${t('Original drawings from','도면 출처')} KR ${num} B1${index===1?' (PatSnap)':''}. ${t('Explanations and examples are written for this note.','해설과 사례는 이 글을 위해 별도로 작성했습니다.')}</p>
  <div class="actions"><a href="${url}">${t('Patent text','명세서 원문')} ↗</a>${index===1?'<a href="https://eureka.patsnap.com/patent/KR103017221B1">PatSnap ↗</a>':'<a href="https://patentimages.storage.googleapis.com/'+(index===0?'d1/37/46/d3cae0a373f64b/KR103053832B1':'18/e9/7e/64e7768c21ca39/KR102942868B1')+'.pdf">PDF ↗</a>'}<a href="#patents">${t('All patents','전체 특허')} →</a></div></article></div>`
 }
