@@ -23,9 +23,10 @@ const papers=[
 ['KIISC 2023','A Survey of Delay Attack on IoT Equipment','IoT 장비에 대한 Delay Attack 동향 분석','First author | Summer Conference | Next Generation Outstanding Woman Scientist Award','제1저자 | 하계학술대회 | 차세대 우수 여성과학자상'],
 ['KIISC 2022','CAN Frame Interval-Based Intrusion Detection Methods for In-Vehicle Network','CAN 프레임 간격 기반 침입 탐지 방법론','Co-author · Winter Conference · Outstanding Paper','공저자 | 동계학술대회 | 우수논문상'],
 ['KIPS 2022','Generative Adversarial Networks Based Data Augmentation to Address Medical Data Imbalances','의료 데이터 불균형 문제 해결을 위한 생성적 적대 신경망 기반 데이터 증강','Co-author · Fall Conference · Outstanding Paper','공저자 | 추계학술대회 | 우수논문상'],
-['KCSA 2022','Financial Service Security Threats in the Metaverse Environments','메타버스 환경에서 금융서비스 보안 위협 연구','Co-author · Korea Convergence Security Association · Encouragement Award','공저자 | 한국융합보안학회 하계학술대회 | 장려상']]
+['KCSA 2022','Financial Service Security Threats in the Metaverse Environments','메타버스 환경에서 금융서비스 보안 위협 연구','Co-author · Korea Convergence Security Association · Encouragement Award','공저자 | 한국융합보안학회 하계학술대회 | 장려상'],
+['KSAE 2025','A Survey on Security in Automotive Digital Key Systems','자동차 디지털 키 시스템 대상 보안 위험 연구 동향','First author | Spring Conference | Presented | pp. 1960–1961','제1저자 | 한국자동차공학회 춘계학술대회 | 발표 완료 | 1960–1961쪽']]
 function morePapers(){
-return [[2],[0,3,4],[1,5,6,7,8]].map((rows,i)=>pubHead(i+1,rows.length)+rows.map(j=>{
+return [[2],[0,3,4],[1,9,5,6,7,8]].map((rows,i)=>pubHead(i+1,rows.length)+rows.map(j=>{
  const [v,en,kr,r,k,url]=papers[j]
  return `<div class="pub"><small>${v}</small><h3><a href="#${studyRoutes[j]}">${t(en,kr||en)}</a></h3>${t(r,k)}<div class="actions"><a href="#${studyRoutes[j]}">${t('Research note','연구 노트')} →</a></div>${url?'<div class="actions"><a href="'+url+'">'+t('Acceptance list','채택 목록')+' ↗</a></div>':''}</div>`
 }).join('')).join('')

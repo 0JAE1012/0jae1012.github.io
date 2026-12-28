@@ -1,4 +1,4 @@
-const studyRoutes=['sharp','video-benchmark','sendmessage','iot-apps','can-dataset','iot-delay','can-intervals','medical-gan','metaverse-finance']
+const studyRoutes=['sharp','video-benchmark','sendmessage','iot-apps','can-dataset','iot-delay','can-intervals','medical-gan','metaverse-finance','digital-key-survey']
 const projectRoutes=['project-companion','project-monitoring']
 const studyLinks=[
  'https://arxiv.org/abs/2612.30118','',
@@ -9,6 +9,7 @@ const studyLinks=[
  'https://drive.google.com/file/d/1MjCZ00acHKtx3Caa6SG53tPRSfILouDN/view?usp=share_link','',
  'https://drive.google.com/file/d/1CjXFwfnOV98-xqDGJ1-l9SqOwC2BGfFD/view?usp=sharing']
 function studyNote(i){
+ if(i===9)return digitalKeySurvey()
  const [venue,en,kr,r,k]=papers[i], title=t(en,kr||en)
  const fig=(file,w,h,num,label)=>`<figure class="paperFig"><button class="enlarge" aria-label="${t('Enlarge ','확대 ')}${num}"><img src="studies/${file}.jpg" width="${w}" height="${h}" style="height:auto;max-width:${w}px;margin:auto" alt="${label}"><span aria-hidden="true">⤢</span></button><figcaption><b>${num}</b>　${label}</figcaption></figure>`
  const paperFig=(file,w,h,num,label)=>fig(file,w,h,t('Fig. ','그림 ')+num,label)
@@ -73,3 +74,32 @@ function studyNote(i){
  return `<div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#publications">← ${t('All publications','전체 논문')}</a>${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}</aside><article class="page study"><div class="meta"><b>${venue}</b>${t(r,k)}</div><h1>${q}</h1><p>${lead}</p>${visual}<h2>${t('What we found','연구 결과')}</h2><p>${result}</p><h2>${t('How to read it','결과를 읽는 관점')}</h2><p>${reading}</p><h2>${t('Source','논문 정보')}</h2><p><strong>${title}</strong><br>${authors}</p><p class="credit">${t('Visuals excerpted from the paper above. Explanations written for this note.','위 논문에서 시각 자료를 발췌하고 해설을 새로 작성했습니다.')}</p><div class="actions">${source?`<a href="${source}">${[3,4,5].includes(i)?t('Conference program','학회 프로그램'):t('Paper','논문 원문')} ↗</a>`:''}${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}<a href="#publications">${t('All publications','논문 목록')} →</a></div></article></div>`
 }
 function ganPanel(){return `<section class="walkthrough medical"><strong>${t('Table 2 • IoU by model','표 2에서 모델별 IoU 비교하기')}</strong><div>${['U-Net 1','U-Net 2','FPN'].map((s,j)=>`<button aria-pressed="${j===0}">${s}</button>`).join('')}</div>${[[58.51,85.70,88.70,90.73],[89.61,88.93,87.49,90.76],[88.98,91.28,89.74,91.41]].map((a,j)=>`<p ${j?'hidden':''}>${a.map((n,l)=>`<span>${(ko?['원본','기하 변형','합성 추가','두 방식 결합']:['Original','Geometric','Synthetic','Both'])[l]} <b>${n.toFixed(2)}%</b></span><meter min="0" max="100" value="${n}"></meter>`).join('')}</p>`).join('')}</section>`}
+function digitalKeySurvey(){
+ const [venue,en,kr,r,k]=papers[9]
+ const plate=(n,w,h,caption)=>{
+ const label=n===3?t('Table 1','표 1'):t('Fig. ','그림 ')+n
+ return `<figure class="paperFig"><button class="enlarge" aria-label="${t('Enlarge ','확대 ')}${label}"><img width="${w}" height="${h}" style="height:auto;max-width:${w}px;margin:auto" src="studies/ksae${n}.png" alt="${caption}"><span aria-hidden="true">⤢</span></button><figcaption><b>${label}</b>　${caption}</figcaption></figure>`}
+ const comparisons=[
+ ['1.0','NFC',t('The driver taps the phone against the reader. That gesture tells the car when to start the exchange.','운전자가 스마트폰을 리더기에 갖다 댑니다. 이 동작이 차량과 통신을 시작하는 시점을 알려 줍니다.')],
+ ['2.0','NFC + BLE',t('Bluetooth allows the phone to stay in a pocket. The car now has to judge whether a nearby phone is close enough to use the door.','블루투스를 이용하면 스마트폰을 주머니에 넣어 둔 채 접근할 수 있습니다. 차량은 통신 가능한 스마트폰이 문을 열 만큼 가까운지도 판단해야 합니다.')],
+ ['3.0','NFC + BLE + UWB',t('Ultra-wideband adds a distance measurement. If that estimate is missing or inconsistent, the vehicle still needs a rule for deciding what to do.','초광대역 통신으로 거리를 측정합니다. 측정값이 없거나 일관되지 않을 때 차량이 어떻게 동작할지도 정해야 합니다.')]]
+ return `<div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#conf-kr">← ${t('Korean conferences','국내 학술대회')}</a><a href="#keyless-entry">ACM Computing Surveys →</a><a href="#channel-sounding">IEEE Access →</a></aside>
+ <article class="page study"><div class="meta"><b>${venue}</b>${t(r,k)}</div>
+ <h1>${t('How does a car know the key is beside the door?','차량은 디지털 키가 문 옆에 있다는 걸 어떻게 알까?')}</h1>
+ <p>${t('A phone can answer the car from across a parking space. Should that be enough to unlock the door? In this survey we traced how the move from tapping a phone to walking up with it in a pocket changed what a car needs to verify.','주차 공간 건너편에서도 스마트폰은 차량에 응답할 수 있습니다. 그 응답만으로 문을 열어도 될까요? 이 동향 연구에서는 스마트폰을 차에 갖다 대던 방식에서 주머니에 넣고 다가가는 방식으로 바뀌면서 차량이 확인해야 할 조건이 어떻게 달라졌는지 살펴봤습니다.')}</p>
+ <h2>${t('From a tap to automatic entry','태그에서 자동 잠금 해제까지')}</h2>
+ <p>${t('Select a version to compare the driver’s gesture with the evidence available to the car. The labels follow the paper’s comparison.','버전을 선택하면 운전자의 동작과 차량이 얻는 정보를 비교할 수 있습니다. 버전 구분은 논문 표 1을 따릅니다.')}</p>
+ <section class="walkthrough"><div>${comparisons.map(([v],i)=>`<button aria-pressed="${i===0}">${v}</button>`).join('')}</div>${comparisons.map(([,radio,body],i)=>`<p ${i?'hidden':''}><strong>${radio}</strong><br>${body}</p>`).join('')}</section>
+ ${plate(3,1392,315,t('Read across each row to compare the radio technology, entry gesture and security considerations.','행마다 통신 기술과 문을 여는 동작, 보안상 고려할 점을 함께 비교했습니다.'))}
+ <h2>${t('Who answered, and from where?','누가 응답했고, 어디에서 응답했을까?')}</h2>
+ ${plate(1,735,327,t('The car and key are at the two ends. The arrows show the path of a request and its response.','양 끝에 차량과 키가 있습니다. 화살표는 요청과 응답이 전달되는 경로를 보여 줍니다.'))}
+ <p>${t('A valid response can confirm that the registered key participated. It does not establish the length of the path that response travelled. Passive entry therefore needs independent evidence of proximity.','올바른 응답은 등록된 키가 통신에 참여했다는 근거가 됩니다. 하지만 응답이 얼마나 먼 경로를 거쳤는지까지 알려 주지는 않습니다. 그래서 자동으로 문을 여는 차량에는 키가 가까이 있다는 별도의 근거가 필요합니다.')}</p>
+ <h2>${t('How reliable is the measured distance?','측정한 거리는 얼마나 믿을 수 있을까?')}</h2>
+ ${plate(2,405,345,t('Multi-carrier phase ranging compares phases at different frequencies. The red terms denote additional phase changes.','다중 반송파 위상 거리 측정은 서로 다른 주파수에서 위상을 비교합니다. 빨간 항은 추가로 생긴 위상 변화를 나타냅니다.'))}
+ <p>${t('Figure 2 illustrates phase ranging, a different principle from UWB time-of-flight ranging. Both raise a design question. How should the car decide whether the signal supports the distance it reports?','그림 2는 주파수별 위상을 이용하는 예시입니다. UWB에서 신호의 비행시간으로 거리를 구하는 방식과는 원리가 다릅니다. 두 방식 모두 차량이 거리값을 받아들이기 전에 측정에 사용한 신호를 얼마나 신뢰할 수 있는지 판단해야 합니다.')}</p>
+ <p>${t('The survey recommends testing decisions in realistic conditions. For example, when a phone is close to the door but the distance estimate is unavailable, a test should record both the missing measurement and the vehicle’s response.','논문에서는 실제 환경을 반영한 검증을 제안했습니다. 예를 들어 스마트폰이 문 옆에 있어도 거리 측정에 실패할 수 있습니다. 이때 측정 실패와 그 뒤 차량이 내린 결정을 함께 기록해야 사용자가 겪는 문제까지 설명할 수 있습니다.')}</p>
+ <div class="actions"><a href="#pbr">${t('Explore phase ranging','위상 거리 측정 애니메이션')} →</a><a href="#keyless-entry">${t('Explore the four-layer survey','네 계층으로 살펴본 키리스 엔트리 보안')} →</a></div>
+ <h2>${t('Paper and figures','논문과 그림 출처')}</h2><p><strong>${t(en,kr)}</strong><br>${t('Yeongjae Seo and Kyungho Joo','서영재, 주경호')}<br>${t('KSAE Spring Conference 2025, pp. 1960–1961','2025 한국자동차공학회 춘계학술대회 논문집, 1960–1961쪽')}</p>
+ <p class="credit">${t('The KSAE catalog lists “자동차 디지털 키 시스템 대상 보안 위험 연구 동향”. Figures 1 and 2 and Table 1 are excerpted from the authors’ manuscript titled “자동차 디지털 키 시스템의 보안 연구 동향”. Captions were written for this note.','논문 제목은 학회 등록 기록을 따랐습니다. 그림 1, 그림 2와 표 1은 저자 원고 「자동차 디지털 키 시스템의 보안 연구 동향」에서 발췌하고 설명을 새로 작성했습니다.')}</p>
+ <div class="actions"><a href="https://www.ksae.org/journal_list/search_index.php?keyfield=&amp;keyword=&amp;kwon_title=JUVDJUI2JTk4JUVBJUIzJTg0JUVEJTk1JTk5JUVDJTg4JUEwJUVCJThDJTgwJUVEJTlBJThD&amp;mode=view&amp;page=241&amp;page_mode=all&amp;sid=57148">${t('KSAE record','학회 등록 정보')} ↗</a><a href="#conf-kr">${t('Korean conferences','국내 학술대회')} →</a></div></article></div>`
+}
