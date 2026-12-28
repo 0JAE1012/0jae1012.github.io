@@ -93,3 +93,4 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .project .records dt{color:var(--blue);font-weight:bold}
 .project .records div:last-child{border-bottom:none}
 @media(max-width:540px){.walkthrough button{padding:6px 8px;font-size:14px}.walkthrough{padding:12px}.walkthrough div{gap:5px}}
+.records a[href^="#patent-"]{display:inline-block;max-width:100%;padding:3px 0}
