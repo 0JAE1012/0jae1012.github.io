@@ -39,7 +39,7 @@ ${keyCard()}
 <a class="post" href="#channel-sounding">${cover}<div>${meta()}<h3>${t('How Accurate and Secure Is Bluetooth Channel Sounding?','Bluetooth Channel Sounding은 얼마나 정확하고 안전할까?')}</h3><p>${t('We tested four devices to see how location and motion affect distance estimates, and when a security check can miss a misleading signal.','네 기기에서 장소와 움직임에 따라 거리 오차가 어떻게 달라지는지, 어떤 조건에서 이상 신호를 구별하기 어려운지 살펴봤습니다.')}</p><span class="more">${t('Read article','글 읽기')} →</span></div></a><div class="actions"><a href="#publications">${t('Explore all 12 papers and research notes','논문 12편과 연구 노트 전체 보기')} →</a></div>${patentIndex()}${highlights()}`}
 function pubs(){return `<section class="page"><h1>${t('Publications','논문 목록')}</h1>${pubNav()}${pubHead(0,2)}<div class="pub"><small>IEEE Access, 2026　${t('First author','제1저자')}</small><h3><a href="#channel-sounding">${paper}</a></h3>Yeongjae Seo, Kyungho Joo<div class="actions"><a href="${doi}">${t('Paper','논문')} ↗</a><a href="#channel-sounding">${t('Research note','연구 노트')} →</a><a href="#citation">BibTeX</a></div></div>
 <div class="pub"><small>ACM Computing Surveys, 2026　${t("Joint first author","공동 제1저자")}</small><h3><a href="#keyless-entry">Security of Keyless Entry Systems in Modern Automobiles</a></h3>Kyungho Joo, Yeongjae Seo, Wonsuk Choi<div class="actions"><a href="https://doi.org/10.1145/3863940">${t('Paper','논문')} ↗</a><a href="#keyless-entry">${t('Research note','연구 노트')} →</a><a href="#keys-cite">BibTeX</a></div></div>${morePapers()}</section>`}
-function about(){return `<section class="page"><h1>Yeongjae Seo</h1><p>${t('I’m a PhD student in AI Convergence Security at Soongsil University in Seoul, South Korea. I work with Prof. Kyungho Joo in the COMMSEC Lab.','숭실대학교 AI융합보안학과 박사과정 서영재입니다. 주경호 교수님의 지도를 받으며 COMMSEC Lab에서 연구하고 있습니다.')}</p><h2>${t('Research interests','연구 관심사')}</h2><p>${t('When a car decides that a phone is close enough to unlock a door, how much should it trust the radio measurement? This question connects my work on Bluetooth Channel Sounding, ultra-wideband ranging, and automotive digital keys. I’m also exploring how robots can use proximity information as they move.','차량이 스마트폰과의 거리를 근거로 문을 열 때, 그 측정값을 어디까지 신뢰할 수 있을까요? 이 질문에서 출발해 Bluetooth Channel Sounding과 UWB 거리 측정, 차량 디지털 키의 보안성을 연구합니다. 이동 중인 로봇이 근접 정보를 활용하는 방법에도 관심이 있습니다.')}</p><h2>${t('Education','학력')}</h2><p>${t('2025 — MS in Software, Soongsil University<br>2023 — BS in Contents IT, Hallym University','2025년 숭실대학교 소프트웨어학과 석사<br>2023년 한림대학교 콘텐츠IT학과 학사')}</p><a class="blue" href="#publications">${t('View publications','논문 목록 보기')} →</a><div class="actions"><a href="#cv">CV →</a><a href="https://github.com/0JAE1012">GitHub ↗</a></div></section>`}
+function about(){return `<section class="page"><div class="profileIntro"><div><h1>Yeongjae Seo</h1><p>${t('I’m a PhD student in AI Convergence Security at Soongsil University in Seoul, South Korea. I work with Prof. Kyungho Joo in the COMMSEC Lab.','숭실대학교 AI융합보안학과 박사과정 서영재입니다. 주경호 교수님의 지도를 받으며 COMMSEC Lab에서 연구하고 있습니다.')}</p></div><img src="yeongjae-seo.svg" width="180" height="240" alt="${t('Yeongjae Seo','서영재')}"></div><h2>${t('Research interests','연구 관심사')}</h2><p>${t('When a car decides that a phone is close enough to unlock a door, how much should it trust the radio measurement? This question connects my work on Bluetooth Channel Sounding, ultra-wideband ranging, and automotive digital keys. I’m also exploring how robots can use proximity information as they move.','차량이 스마트폰과의 거리를 근거로 문을 열 때, 그 측정값을 어디까지 신뢰할 수 있을까요? 이 질문에서 출발해 Bluetooth Channel Sounding과 UWB 거리 측정, 차량 디지털 키의 보안성을 연구합니다. 이동 중인 로봇이 근접 정보를 활용하는 방법에도 관심이 있습니다.')}</p><h2>${t('Education','학력')}</h2><p>${t('2025 — MS in Software, Soongsil University<br>2023 — BS in Contents IT, Hallym University','2025년 숭실대학교 소프트웨어학과 석사<br>2023년 한림대학교 콘텐츠IT학과 학사')}</p><a class="blue" href="#publications">${t('View publications','논문 목록 보기')} →</a><div class="actions"><a href="#cv">CV →</a><a href="https://github.com/0JAE1012">GitHub ↗</a></div></section>`}
 const ids=['ranging','site','motion','security','lessons','citation','setup','pbr','rtt','overview']
 function accessIntro(){
  const slides=[
@@ -51,7 +51,7 @@ function accessIntro(){
  <div class="csVenue"><b>IEEE Access</b> Vol. 14 &nbsp; / &nbsp; <time datetime="2026-07-08">${t('8 July 2026','2026년 7월 8일')}</time></div>
  <h1>On the Performance and Security of <span>Bluetooth Channel Sounding</span></h1>
  <p>${t('How accurately do commercial devices measure distance, and how reliably can a receiver detect misleading signals?','상용 기기는 거리를 얼마나 정확히 측정하고, 수신기는 이상 신호를 얼마나 잘 구별할까요?')}</p>
- <div class="csAuthors" style="display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:8px"><a href="#about" style="display:inline-flex;align-items:center;gap:10px"><img src="yeongjae-seo.svg" width="58" height="58" alt="" style="border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line)"><strong>${t('Yeongjae Seo','서영재')}</strong></a><span>${t('Kyungho Joo','주경호')}<sup>†</sup></span></div>
+ <div class="csAuthors" style="display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:8px"><a href="#about" style="display:inline-flex;align-items:center;gap:10px"><strong>${t('Yeongjae Seo','서영재')}</strong></a><span>${t('Kyungho Joo','주경호')}<sup>†</sup></span></div>
  <div class="csAff">${t('Soongsil University','숭실대학교')} &nbsp; / &nbsp; COMMSEC Lab <span>† ${t('Corresponding author','교신저자')}</span></div>
  <div class="csLinks"><a href="${doi}">${t('Paper','논문 원문')} ↗︎</a><a href="#pbr">PBR</a><a href="#rtt">RTT</a><a href="#site">${t('Results','실험 결과')}</a><a href="#security">${t('Security','보안 평가')}</a><a href="#citation">BibTeX</a></div>
  </section>
@@ -63,11 +63,11 @@ function accessIntro(){
  ${[['site','1.946 m',t('Pixel 9 in the corridor','Pixel 9 복도')],['site','0.101 m',t('Pixel 9 in the garage','Pixel 9 지하주차장')],['motion','0.97 m',t('Pixel 9 in motion','Pixel 9 이동 실험')]].map(([id,value,name],i)=>`<a href="#${id}">${name}<strong>${value}</strong>${i===2?t('90th percentile absolute error','절대 오차 90백분위수'):t('Mean absolute error at 5 m','5 m에서 평균 절대 오차')} ↘</a>`).join('')}
  </div>`
 }
-function selectAccessSlide(index){
+function selectPaperSlide(index){
  document.querySelectorAll('.csSwitch button').forEach((button,i)=>{
   button.setAttribute('aria-pressed',String(i===index))
   document.getElementById(button.getAttribute('aria-controls')).hidden=i!==index
-  button.onclick=()=>selectAccessSlide(i)
+  button.onclick=()=>selectPaperSlide(i)
  })
 }
 function note(){
@@ -124,6 +124,7 @@ ${h(5)}<p class="credit">${t('Figures 1–9 and 11–14 extracted from the paper
 }</pre><button class="blue" id="copy">${t('Copy BibTeX','BibTeX 복사')}</button></article></div></div>`}
 function chart(){let vals=[[805,1523,1946,551],[383,90,101,1307],[29,28,190,484],[39,33,238,617]][$('#place').selectedIndex];document.querySelectorAll('.row').forEach((r,i)=>{r.querySelector('i').style.width=vals[i]/20+'%';r.querySelector('span').textContent=(vals[i]/1000).toFixed(3)+' m'})}
 function render(keep=false){
+ const surveyState=keep&&$('#ksFrom')?{from:$('#ksFrom').value,to:$('#ksTo').value,layer:[...document.querySelectorAll('#ksTabs button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')}:null
  const activeSlide=keep?Math.max(0,[...document.querySelectorAll('.csSwitch button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')):0
 let id=location.hash.slice(1),study=studyRoutes.indexOf(id),proj=projectRoutes.indexOf(id),pin=patentRoutes.indexOf(id),group=pubIds.includes(id),k=carIds.includes(id)||id==='keyless-entry',a=ids.includes(id)||id==='channel-sounding',place=$('#place')?.selectedIndex||0
  if(!keep&&((a&&$('article:not(.keys):not(.patent):not(.study)'))||(k&&$('article.keys')))){if(ids.includes(id)||carIds.includes(id))$('#'+id).scrollIntoView();else scrollTo(0,0);return}
@@ -133,12 +134,15 @@ document.documentElement.lang=ko?'ko':'en'
 $('#lang').textContent=ko?'EN':'한국어'
 const sub=['patents','awards','skills'].includes(id)
 const kNoteActive=k;const page=proj>=0?'projects':study>=0||group?'publications':sub?'cv':id
-$('#links').innerHTML=navItems.map(([k,en,kr])=>'<a href="#'+k+'" class="'+(k===(a?'publications':kNoteActive||pin>=0?'':page)?'on':'')+'">'+t(en,kr)+'</a>').join('')
+$('#links').innerHTML=navItems.map(([k,en,kr])=>'<a href="#'+k+'" class="'+(k===(a||kNoteActive?'publications':pin>=0?'':page)?'on':'')+'">'+t(en,kr)+'</a>').join('')
 $('main').innerHTML=study>=0?studyNote(study):pin>=0?patentNote(pin):k?keyNote():a?note():page==='about'?about():page==='publications'?pubs():page==='projects'?projects(proj):page==='disclosures'?disclosures():page==='cv'?cv():home()
-if(k)$('article.keys').insertAdjacentHTML('beforeend',csurCoverage())
+if(k){
+ $('article.keys').insertAdjacentHTML('beforeend',csurCoverage())
+ if(typeof wireSurvey==='function'){selectPaperSlide(activeSlide);wireSurvey(surveyState)}
+}
 if(page==='cv')$('#printCV').onclick=()=>window.print()
 document.title=$('h1').textContent+' | '+(id?'0JAE':'Wireless Security')
-if(a){selectAccessSlide(activeSlide);$('#place').selectedIndex=place;$('#place').onchange=chart;chart()}if(a||k){$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent=t('Copied!','복사 완료')}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=t('Press Ctrl/Cmd + C','Ctrl/Cmd + C로 복사하세요')}}}
+if(a){selectPaperSlide(activeSlide);$('#place').selectedIndex=place;$('#place').onchange=chart;chart()}if(a||k){$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent=t('Copied!','복사 완료')}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=t('Press Ctrl/Cmd + C','Ctrl/Cmd + C로 복사하세요')}}}
 if(pin>=0||study===7||study===9)patentControls()
 exploreNote(a?"channel-sounding":k?"keyless-entry":id)
 wire();wave()
