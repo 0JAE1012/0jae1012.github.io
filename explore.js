@@ -156,7 +156,11 @@ function exploreNote(route){
  if(route==='channel-sounding'){
  const place=get('#place')
  const values=[['0.805','1.523','1.946','0.551'],['0.383','0.090','0.101','1.307'],['0.029','0.028','0.190','0.484'],['0.039','0.033','0.238','0.617']]
- const photos=focusFigure('figures/7.png',Array.from(place.options,(o,i)=>[o.text,[i*25,0,25,80],t('Pixel 9 mean absolute error at 5 m','5 m 지점에서 Pixel 9의 평균 절대 오차')+' '+values[i][2]+' m. '+t('See all four devices in the chart below.','아래 그래프에서 네 기기를 비교해 보세요.')]),i=>{place.selectedIndex=i;chart()},place.selectedIndex)
+ // Fig. 7 photo edges in the 2525 × 510 original, excluding gutters and captions.
+ const bounds=[[6,25,608,428],[642,26,1242,428],[1278,17,1880,428],[1913,16,2516,428]]
+ const regions=bounds.map(([x,y,right,bottom])=>[100*x/2525,100*y/510,100*(right-x)/2525,100*(bottom-y)/510])
+ const photos=focusFigure('figures/7.png',Array.from(place.options,(o,i)=>[o.text,regions[i],t('Pixel 9 mean absolute error at 5 m','5 m 지점에서 Pixel 9의 평균 절대 오차')+' '+values[i][2]+' m. '+t('See all four devices in the chart below.','아래 그래프에서 네 기기를 비교해 보세요.')]),i=>{place.selectedIndex=i;chart()},place.selectedIndex)
+ picture('figures/7.png').querySelector('.exMap').classList.add('sitePhotos')
  place.onchange=()=>photos.select(place.selectedIndex)
  related(get('#citation').previousElementSibling,[carLink,['keyless-entry',t('How a car uses distance','차량이 거리를 판단하는 방법')]])
  }
