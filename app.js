@@ -40,18 +40,45 @@ ${keyCard()}
 function pubs(){return `<section class="page"><h1>${t('Publications','논문 목록')}</h1>${pubNav()}${pubHead(0,2)}<div class="pub"><small>IEEE Access, 2026　${t('First author','제1저자')}</small><h3><a href="#channel-sounding">${paper}</a></h3>Yeongjae Seo, Kyungho Joo<div class="actions"><a href="${doi}">${t('Paper','논문')} ↗</a><a href="#channel-sounding">${t('Research note','연구 노트')} →</a><a href="#citation">BibTeX</a></div></div>
 <div class="pub"><small>ACM Computing Surveys, 2026　${t("Joint first author","공동 제1저자")}</small><h3><a href="#keyless-entry">Security of Keyless Entry Systems in Modern Automobiles</a></h3>Kyungho Joo, Yeongjae Seo, Wonsuk Choi<div class="actions"><a href="https://doi.org/10.1145/3863940">${t('Paper','논문')} ↗</a><a href="#keyless-entry">${t('Research note','연구 노트')} →</a><a href="#keys-cite">BibTeX</a></div></div>${morePapers()}</section>`}
 function about(){return `<section class="page"><h1>Yeongjae Seo</h1><p>${t('I’m a PhD student in AI Convergence Security at Soongsil University in Seoul, South Korea. I work with Prof. Kyungho Joo in the COMMSEC Lab.','숭실대학교 AI융합보안학과 박사과정 서영재입니다. 주경호 교수님의 지도를 받으며 COMMSEC Lab에서 연구하고 있습니다.')}</p><h2>${t('Research interests','연구 관심사')}</h2><p>${t('When a car decides that a phone is close enough to unlock a door, how much should it trust the radio measurement? This question connects my work on Bluetooth Channel Sounding, ultra-wideband ranging, and automotive digital keys. I’m also exploring how robots can use proximity information as they move.','차량이 스마트폰과의 거리를 근거로 문을 열 때, 그 측정값을 어디까지 신뢰할 수 있을까요? 이 질문에서 출발해 Bluetooth Channel Sounding과 UWB 거리 측정, 차량 디지털 키의 보안성을 연구합니다. 이동 중인 로봇이 근접 정보를 활용하는 방법에도 관심이 있습니다.')}</p><h2>${t('Education','학력')}</h2><p>${t('2025 — MS in Software, Soongsil University<br>2023 — BS in Contents IT, Hallym University','2025년 숭실대학교 소프트웨어학과 석사<br>2023년 한림대학교 콘텐츠IT학과 학사')}</p><a class="blue" href="#publications">${t('View publications','논문 목록 보기')} →</a><div class="actions"><a href="#cv">CV →</a><a href="https://github.com/0JAE1012">GitHub ↗</a></div></section>`}
-const ids=['ranging','site','motion','security','lessons','citation','setup','pbr','rtt']
+const ids=['ranging','site','motion','security','lessons','citation','setup','pbr','rtt','overview']
+function accessIntro(){
+ const slides=[
+  [4,t('Hardware','실험 장비'),'Four commercial platforms and the GWEn gimbal used to vary antenna orientation.','실험에 사용한 상용 기기 4종과 안테나 방향을 조절하는 GWEn 짐벌.'],
+  [5,t('Setup','측정 환경'),'The initiator and reflector on tripods for static measurements.','정적 측정을 위해 삼각대에 고정한 Initiator와 Reflector.'],
+  [8,t('Motion','이동 결과'),'Distance estimates at one-meter intervals. The dashed line shows the reference distance.','1 m씩 이동하며 기록한 거리 추정값. 점선은 기준 거리입니다.']
+ ]
+ return `<section class="csLead">
+ <div class="csVenue"><b>IEEE Access</b> Vol. 14 &nbsp; / &nbsp; <time datetime="2026-07-08">${t('8 July 2026','2026년 7월 8일')}</time></div>
+ <h1>On the Performance and Security of <span>Bluetooth Channel Sounding</span></h1>
+ <p>${t('How accurately do commercial devices measure distance, and how reliably can a receiver detect misleading signals?','상용 기기는 거리를 얼마나 정확히 측정하고, 수신기는 이상 신호를 얼마나 잘 구별할까요?')}</p>
+ <div class="csAuthors"><strong>${t('Yeongjae Seo','서영재')}</strong> &ensp; ${t('Kyungho Joo','주경호')}<sup>†</sup></div>
+ <div class="csAff">${t('Soongsil University','숭실대학교')} &nbsp; / &nbsp; COMMSEC Lab <span>† ${t('Corresponding author','교신저자')}</span></div>
+ <div class="csLinks"><a href="${doi}">${t('Paper','논문 원문')} ↗︎</a><a href="#pbr">PBR</a><a href="#rtt">RTT</a><a href="#site">${t('Results','실험 결과')}</a><a href="#security">${t('Security','보안 평가')}</a><a href="#citation">BibTeX</a></div>
+ </section>
+ <section class="csGallery" aria-label="${t('Figures from the paper','논문 원본 그림')}">
+ <div class="csSwitch">${slides.map(([n,name],i)=>`<button aria-pressed="${i===0}" aria-controls="csSlide${n}">${name}</button>`).join('')}</div>
+ ${slides.map(([n,,en,kr],i)=>`<div id="csSlide${n}" ${i?'hidden':''}>${fig(n,en,kr)}</div>`).join('')}
+ </section>
+ <div class="csResults">
+ ${[['site','1.946 m',t('Pixel 9 in the corridor','Pixel 9 복도')],['site','0.101 m',t('Pixel 9 in the garage','Pixel 9 지하주차장')],['motion','0.97 m',t('Pixel 9 in motion','Pixel 9 이동 실험')]].map(([id,value,name],i)=>`<a href="#${id}">${name}<strong>${value}</strong>${i===2?t('90th percentile absolute error','절대 오차 90백분위수'):t('Mean absolute error at 5 m','5 m에서 평균 절대 오차')} ↘</a>`).join('')}
+ </div>`
+}
+function selectAccessSlide(index){
+ document.querySelectorAll('.csSwitch button').forEach((button,i)=>{
+  button.setAttribute('aria-pressed',String(i===index))
+  document.getElementById(button.getAttribute('aria-controls')).hidden=i!==index
+  button.onclick=()=>selectAccessSlide(i)
+ })
+}
 function note(){
 const titles=ko?['거리 측정 원리','장소별 오차','움직임의 영향','이상 신호 탐지','설계에 주는 시사점','논문 인용','실험 장비','PBR','RTT']:['How ranging works','Location matters','Moving in steps','Detecting anomalies','Design takeaways','Citation','Test setup','PBR','RTT']
 const h=i=>'<h2 id="'+ids[i]+'">'+titles[i]+'</h2>'
-return `<div class="layout"><aside><strong>${t('On this page','목차')}</strong>${[0,7,8,6,1,2,3,4,5].map(i=>'<a href="#'+ids[i]+'">'+titles[i]+'</a>').join('')}</aside><article class="page">${meta()}<h1>${t('How Accurate and Secure Is Bluetooth Channel Sounding?','Bluetooth Channel Sounding은 얼마나 정확하고 안전할까?')}</h1>
-<p>${t('By Yeongjae Seo · Research with Kyungho Joo','글 서영재 | 공동 연구 주경호')}</p>
-<div class="actions"><a href="${doi}">${t('Read the paper','논문 원문')} ↗</a><a href="#citation">BibTeX ↓</a></div>
-${fig(4,'The four devices and the GWEn gimbal used to vary antenna orientation.','실험에 사용한 기기 4종과 안테나 방향을 조절하는 GWEn 짐벌.')}
-<p>${t('We placed two devices five meters apart. In a corridor, the Pixel 9 was off by almost two meters on average. In an underground garage, its average error was about ten centimeters. The distance hadn’t changed. What had?','두 기기를 5m 간격으로 놓았습니다. 복도에서 Pixel 9의 평균 절대 오차는 거의 2m였는데, 지하주차장에서는 약 10cm였습니다. 두 기기 사이의 거리는 그대로였죠. 무엇이 달라졌을까요?')}</p>
-<p>${t('In our IEEE Access paper, we asked two questions. How well do four commercial devices measure distance in different settings? And how reliably can a receiver tell when a signal is misleading?','IEEE Access 논문에서 두 가지 질문을 다뤘습니다. 상용 기기 네 종류는 환경이 바뀌어도 정확하게 거리를 측정할까요? 수신기는 잘못된 거리 판단을 유도하는 신호를 얼마나 잘 구별할까요?')}</p>
+return `<div class="csPaper">${accessIntro()}<div class="layout"><aside><strong>${t('On this page','목차')}</strong><a href="#overview">${t('Overview','연구 개요')}</a>${[0,7,8,6,1,2,3,4,5].map(i=>'<a href="#'+ids[i]+'">'+titles[i]+'</a>').join('')}</aside><article class="page">
+<h2 id="overview">${t('Overview','연구 개요')}</h2>
+<p>${t('We evaluated Bluetooth Channel Sounding on three development kits and a Pixel 9. At the same 5 m distance, the phone’s mean absolute error changed from 1.946 m in a corridor to 0.101 m in an underground garage. We also measured how antenna orientation and movement affected the estimates.','개발보드 세 종류와 Pixel 9에서 Bluetooth Channel Sounding의 거리 측정 성능을 평가했습니다. 기기 사이 거리를 5 m로 고정해도 Pixel 9의 평균 절대 오차는 복도에서 1.946 m, 지하주차장에서 0.101 m로 달랐습니다. 안테나 방향과 움직임이 측정값에 미치는 영향도 살펴봤습니다.')}</p>
+<p>${t('In separate simulations, we evaluated how well a receiver could distinguish genuine signals from altered ones. Accurate ranging alone did not establish that a proximity decision was trustworthy.','수신기가 정상 신호와 변형된 신호를 얼마나 잘 구분하는지는 별도 시뮬레이션으로 평가했습니다. 거리 오차가 작더라도 신호를 신뢰할 수 있는지는 따로 확인해야 합니다.')}</p>
 ${h(0)}
-<details><summary>${t('Protocol structure and timing diagrams','프로토콜 구조와 신호 교환 도식')}</summary>
+<details open><summary>${t('Protocol structure and timing diagrams','프로토콜 구조와 신호 교환 도식')}</summary>
 ${fig(1,'Procedures, events, subevents and steps in Channel Sounding.','Channel Sounding의 Procedure, Event, Subevent와 Step 구조.')}
 ${fig(2,'RTT timestamps and phase measurements at different frequencies.','RTT의 송수신 시각과 주파수별 위상 측정.')}
 </details><h3 id="pbr">PBR</h3><p>${t('Imagine watching the hands of several clocks ticking at slightly different speeds. After the same delay, each hand has turned through a different angle. Phase-based ranging (PBR) uses a similar idea. Devices exchange tones at several frequencies and use the change in phase across frequencies to estimate distance.','서로 조금씩 다른 속도로 도는 시곗바늘을 상상해 보세요. 같은 시간이 지나도 각 바늘이 돌아간 각도는 다릅니다. 위상 기반 거리 측정(PBR)도 비슷합니다. 두 기기가 여러 주파수에서 톤 신호를 주고받고, 주파수에 따라 위상이 얼마나 달라지는지로 거리를 추정합니다.')}</p>
@@ -94,9 +121,10 @@ ${h(5)}<p class="credit">${t('Figures 1–9 and 11–14 extracted from the paper
   pages = {109726--109741},
   year = {2026},
   doi = {10.1109/ACCESS.2026.3711332}
-}</pre><button class="blue" id="copy">${t('Copy BibTeX','BibTeX 복사')}</button></article></div>`}
+}</pre><button class="blue" id="copy">${t('Copy BibTeX','BibTeX 복사')}</button></article></div></div>`}
 function chart(){let vals=[[805,1523,1946,551],[383,90,101,1307],[29,28,190,484],[39,33,238,617]][$('#place').selectedIndex];document.querySelectorAll('.row').forEach((r,i)=>{r.querySelector('i').style.width=vals[i]/20+'%';r.querySelector('span').textContent=(vals[i]/1000).toFixed(3)+' m'})}
 function render(keep=false){
+ const activeSlide=keep?Math.max(0,[...document.querySelectorAll('.csSwitch button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')):0
 let id=location.hash.slice(1),study=studyRoutes.indexOf(id),proj=projectRoutes.indexOf(id),pin=patentRoutes.indexOf(id),group=pubIds.includes(id),k=carIds.includes(id)||id==='keyless-entry',a=ids.includes(id)||id==='channel-sounding',place=$('#place')?.selectedIndex||0
  if(!keep&&((a&&$('article:not(.keys):not(.patent):not(.study)'))||(k&&$('article.keys')))){if(ids.includes(id)||carIds.includes(id))$('#'+id).scrollIntoView();else scrollTo(0,0);return}
 let anchor=keep&&[...document.querySelectorAll('article [id]')].map(e=>e.id).filter(i=>ids.includes(i)||carIds.includes(i)).filter(i=>$('#'+i)?.getBoundingClientRect().top<120).pop()
@@ -105,12 +133,12 @@ document.documentElement.lang=ko?'ko':'en'
 $('#lang').textContent=ko?'EN':'한국어'
 const sub=['patents','awards','skills'].includes(id)
 const kNoteActive=k;const page=proj>=0?'projects':study>=0||group?'publications':sub?'cv':id
-$('#links').innerHTML=navItems.map(([k,en,kr])=>'<a href="#'+k+'" class="'+(k===(a||kNoteActive||pin>=0?'':page)?'on':'')+'">'+t(en,kr)+'</a>').join('')
+$('#links').innerHTML=navItems.map(([k,en,kr])=>'<a href="#'+k+'" class="'+(k===(a?'publications':kNoteActive||pin>=0?'':page)?'on':'')+'">'+t(en,kr)+'</a>').join('')
 $('main').innerHTML=study>=0?studyNote(study):pin>=0?patentNote(pin):k?keyNote():a?note():page==='about'?about():page==='publications'?pubs():page==='projects'?projects(proj):page==='disclosures'?disclosures():page==='cv'?cv():home()
 if(k)$('article.keys').insertAdjacentHTML('beforeend',csurCoverage())
 if(page==='cv')$('#printCV').onclick=()=>window.print()
 document.title=$('h1').textContent+' | '+(id?'0JAE':'Wireless Security')
-if(a){$('#place').selectedIndex=place;$('#place').onchange=chart;chart()}if(a||k){$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent=t('Copied!','복사 완료')}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=t('Press Ctrl/Cmd + C','Ctrl/Cmd + C로 복사하세요')}}}
+if(a){selectAccessSlide(activeSlide);$('#place').selectedIndex=place;$('#place').onchange=chart;chart()}if(a||k){$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent=t('Copied!','복사 완료')}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=t('Press Ctrl/Cmd + C','Ctrl/Cmd + C로 복사하세요')}}}
 if(pin>=0||study===7||study===9)patentControls()
 exploreNote(a?"channel-sounding":k?"keyless-entry":id)
 wire();wave()
