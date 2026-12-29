@@ -226,3 +226,30 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .csLinks a{padding:9px 2px;font-size:13px}
 .csAff span{display:block;margin:2px 0 0}
 }
+
+.profileIntro{display:flex;align-items:center;gap:clamp(22px,5vw,64px)}
+.profileIntro img{width:clamp(140px,16vw,180px);height:auto;border-radius:14px;border:1px solid var(--line)}
+.ksAuthors,.ksYears{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+.ksAuthors{justify-content:center;margin-bottom:8px}
+.ksAuthors a{color:var(--blue)}
+.ksAuthors sup{margin-left:3px;font-size:12px}
+.ksPaper #keys-intro{padding:0;margin-top:0;border:0}
+.ksPaper .csGallery img{aspect-ratio:2.72!important}
+.ksPaper .csResults a{font-size:16px}
+.ksYears{font-size:15px}
+.ksYears button{text-decoration:underline;text-underline-offset:4px}
+.ksPaper .enlarge:has(.ksMark){padding:0;overflow:hidden}
+.ksPaper .enlarge:has(.ksMark) span:first-of-type{right:2px;top:2px;z-index:1}
+.ksPaper .enlarge .ksMark{position:absolute;pointer-events:none;background:#2266ed10;border:2px solid #2463ed;border-radius:4px}
+.ksPaper .ksMark[hidden]{display:none}
+.ksPaper .csLead h1{max-width:1000px;font-size:clamp(30px,4vw,51px)}
+@media(max-width:620px){
+.profileIntro{flex-direction:column-reverse;gap:0;padding-top:12px}
+.ksAuthors{gap:6px 13px;font-size:16px}
+.ksYears{gap:8px}.ksYears select{padding:5px}
+.ksPaper .csSwitch button{font-size:12px;padding:7px}
+.ksPaper #ksTabs{display:grid;grid-template-columns:1fr 1fr}
+}
+.sitePhotos img{aspect-ratio:2525/510}
+.sitePhotos .exSpot{padding:0;min-width:0;border:1px solid transparent;border-radius:2px;background:none}
+.sitePhotos .exSpot:hover,.sitePhotos .exSpot[aria-pressed=true],.sitePhotos .exSpot:focus-visible{border:2px solid #1559e6;background:#2667e617;box-shadow:inset 0 0 0 1px #fff;outline-offset:1px}
