@@ -107,12 +107,7 @@ function projects(index=-1){
  const titles=ko?['연구 배경','맡은 과제','수행 과정','연구 성과']:['Situation','Task','Action','Result']
  const notes={1:['video-benchmark','sharp'],2:['digital-key-survey'],3:['keyless-entry'],4:['keyless-entry'],5:['sendmessage'],6:['iot-delay','patent-iot'],7:['can-intervals'],8:['channel-sounding','keyless-entry'],9:['channel-sounding','keyless-entry']}[i]||[]
  const titlesById={'video-benchmark':t('Video benchmark','영상 인식 벤치마크'),sharp:'SHARP','digital-key-survey':t('Digital key standards','디지털 키 표준'),'keyless-entry':'ACM Computing Surveys',sendmessage:'SendMessage','iot-delay':t('IoT delay survey','IoT 장비에 대한 Delay Attack 동향 분석'),'patent-iot':'KR 10-3017221','can-intervals':t('CAN frame intervals','CAN 프레임 간격 기반 침입 탐지 방법론'),'channel-sounding':'IEEE Access'}
- return `<section class="page pr"><a class="blue" href="#projects">← ${t('All projects','연구 과제 목록')}</a>
- <h1>${name(i)}</h1><div class="prInfo">${org(i)}<br>${projectData[i][0]}${i===0?' / RS-2026-25616457':''}</div>
- <div class="prLead"><b>${t('My role','참여 역할')}</b>　${role(i)}${brief?'':`<p>${q}</p>`}</div>
- ${brief?`<h2>${t('Research goal','연구 목표')}</h2><p>${q}</p><div class="prRef">${refs[i]?refs[i].map(([url,title])=>`<a href="${url}">${title} ↗</a>`).join('　'):t('Scope summarized from the project title.','과제명을 바탕으로 연구 범위를 요약했습니다.')}</div>`:steps.map((v,n)=>`<div class="prStep"><span aria-hidden="true">${'STAR'[n]}</span><div><h2>${titles[n]}</h2><p>${v}</p></div></div>`).join('')}
- ${notes.length?`<h2>${t('Related research notes','관련 연구 노트')}</h2><div class="actions">${notes.map(key=>`<a href="#${key}">${titlesById[key]} →</a>`).join('')}</div>`:''}
- <div class="prEnd"><a href="#projects">← ${t('All projects','연구 과제 목록')}</a></div></section>`
+ return projectView(i,name(i),org(i),role(i),q,steps,titles,notes,titlesById,refs[i])
 }
 function disclosures(){return '<section class="page"><h1>'+t('Security disclosures','취약점 제보')+'</h1>'+[
 ['125428','Apache NimBLE','Bluetooth LE Audio memory safety','Bluetooth LE Audio 메모리 안전성','https://openwall.com/lists/oss-security/2026/12/22/16','Apache'],

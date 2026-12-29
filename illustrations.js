@@ -49,12 +49,43 @@ function wire(){
  stopAnimations()
  let cleanup=[]
  stopAnimations=()=>cleanup.forEach(f=>f())
+ // Use source images for both inline and full-size views, after interactive regions bind.
+ const assets={frame:'jpg',window:'jpg',bank:'jpg',desktop:'png',edge:'png',gan:'jpg'}
+ document.querySelectorAll('main img[src^="studies/"]').forEach(img=>{
+  const key=img.getAttribute('src').split('/').pop().split('.')[0]
+  const format=assets[key]||(key.startsWith('sharp_')?'jpg':null)
+  if(format)img.src='originals/'+key+'.'+format
+  if(key==='gan')img.style.maxWidth='541px'
+ })
  document.querySelectorAll('.enlarge').forEach(btn=>btn.onclick=()=>{
- const modal=document.createElement('dialog'),img=btn.querySelector('img')
- modal.innerHTML=`<div><button class="zoom">${t('Zoom','확대')} +</button><button class="close">${t('Close','닫기')} ×</button></div><section><img src="${img.src}" alt="${img.alt}"></section><p>${img.alt}</p>`
- document.body.append(modal);modal.showModal()
- modal.onclick=e=>{if(e.target===modal||e.target.matches('.close'))modal.close();else if(e.target.matches('.zoom,img'))modal.querySelector('.zoom').textContent=modal.classList.toggle('big')?t('Fit −','축소 −'):t('Zoom +','확대 +')}
- modal.onclose=()=>modal.remove()
+  const img=btn.querySelector('img'),modal=document.createElement('dialog')
+  modal.className='sourceView'
+  modal.setAttribute('aria-label',t('Figure viewer','그림 보기'))
+  modal.innerHTML=`<div><button class="zoom">${t('Zoom','확대')} +</button><output></output><button class="close">${t('Close','닫기')} ×</button></div><section><img></section><p></p>`
+  const full=modal.querySelector('img'),zoom=modal.querySelector('.zoom'),panel=modal.querySelector('section')
+  full.alt=img.alt
+  modal.querySelector('p').textContent=img.alt
+  if(img.src.endsWith('/gan.jpg')){
+   const legend=document.createElement('aside')
+   legend.textContent=t('Input images and labels → Pix2Pix generates synthetic images → Real and synthetic data train U-Net → Compare the predicted tumor region with the reference mask.','실제 영상과 정답 마스크 → Pix2Pix로 합성 영상 생성 → 실제 영상과 합성 영상으로 U-Net 학습 → 예측한 종양 영역과 정답 마스크 비교')
+   modal.append(legend)
+  }
+  full.onload=()=>{
+   modal.style.width=Math.max(360,full.naturalWidth+32)+'px'
+   modal.querySelector('output').textContent=full.naturalWidth+' × '+full.naturalHeight+' px'
+  }
+  full.src=img.src
+  document.body.append(modal);modal.showModal()
+  modal.onclick=e=>{
+   if(e.target===modal||e.target.matches('.close'))return modal.close()
+   if(e.target!==zoom&&e.target!==full)return
+   const big=modal.classList.toggle('detail')
+   modal.style.width=(big?Math.max(360,full.naturalWidth*1.5+32):Math.max(360,full.naturalWidth+32))+"px"
+   zoom.textContent=big?t('Fit −','화면 맞춤 −'):t('Zoom +','확대 +')
+   full.style.width=big?Math.max(full.naturalWidth,Math.min(full.naturalWidth*1.5,full.clientWidth*2))+'px':''
+   panel.scrollTo(0,0)
+  }
+  modal.onclose=()=>modal.remove()
  })
  document.querySelectorAll('.sim').forEach(el=>{
  const q=s=>el.querySelector(s),slider=q('.time'),dist=q('.distance'),play=q('.play')

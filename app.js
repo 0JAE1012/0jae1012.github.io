@@ -175,11 +175,12 @@ function renderQuestions(questions,previous,survey,source){
 ids.push('cs-review')
 carIds.push('keys-review')
 function render(keep=false){
+ const topic=keep?[...document.querySelectorAll(".prTopics button")].findIndex(b=>b.getAttribute("aria-pressed")==="true"):0
  const answers=keep?[...document.querySelectorAll('.paperReview fieldset')].map(f=>[...f.querySelectorAll('button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')):null
  const surveyState=keep&&$('#ksFrom')?{from:$('#ksFrom').value,to:$('#ksTo').value,layer:[...document.querySelectorAll('#ksTabs button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')}:null
  const activeSlide=keep?Math.max(0,[...document.querySelectorAll('.csSwitch button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')):0
 let id=location.hash.slice(1),study=studyRoutes.indexOf(id),proj=projectRoutes.indexOf(id),pin=patentRoutes.indexOf(id),group=pubIds.includes(id),k=carIds.includes(id)||id==='keyless-entry',a=ids.includes(id)||id==='channel-sounding',place=$('#place')?.selectedIndex||0
- if(!keep&&((a&&$('article:not(.keys):not(.patent):not(.study)'))||(k&&$('article.keys')))){if(ids.includes(id)||carIds.includes(id))$('#'+id).scrollIntoView();else scrollTo(0,0);return}
+ if(!keep&&((a&&$('article:not(.keys):not(.patent):not(.study):not(.projectStory)'))||(k&&$('article.keys')))){if(ids.includes(id)||carIds.includes(id))$('#'+id).scrollIntoView();else scrollTo(0,0);return}
 let anchor=keep&&[...document.querySelectorAll('article [id]')].map(e=>e.id).filter(i=>ids.includes(i)||carIds.includes(i)).filter(i=>$('#'+i)?.getBoundingClientRect().top<120).pop()
 let delta=anchor?$('#'+anchor).getBoundingClientRect().top:0
 document.documentElement.lang=ko?'ko':'en'
@@ -200,6 +201,7 @@ exploreNote(a?"channel-sounding":k?"keyless-entry":id)
 if(a||k)paperReview(k,answers)
 if(study>=0 && typeof wireStudy==='function')wireStudy(study,answers,keep?activeSlide:null)
 if(pin>=0)wirePatentPage(pin,answers,activeSlide)
+if(proj>=0)wireProject(proj,answers,topic)
 if(a||k||study>=0||pin>=0)readingTools()
 wire();wave()
 if(sub||group)$('#'+id).scrollIntoView();else if(keep){if(anchor)scrollBy(0,$('#'+anchor).getBoundingClientRect().top-delta)}
