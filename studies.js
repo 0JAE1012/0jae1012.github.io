@@ -12,17 +12,18 @@ function studyNote(i){
  const [venue,en,kr,r,k]=papers[i], title=t(en,kr||en)
  const fig=(file,w,h,num,label)=>`<figure class="paperFig"><button class="enlarge" aria-label="${t('Enlarge ','확대 ')}${num}"><img src="studies/${file}.jpg" width="${w}" height="${h}" style="height:auto;max-width:${w}px;margin:auto" alt="${label}"><span aria-hidden="true">⤢</span></button><figcaption><b>${num}</b>　${label}</figcaption></figure>`
  const paperFig=(file,w,h,num,label)=>fig(file,w,h,t('Fig. ','그림 ')+num,label)
+ const png=(file,w,h,num,label)=>fig(file,w,h,num,label).replace('.jpg','.png')
  const notes=[
  [t('Can a camera see a car that a depth model misses?','카메라에 보이는 앞차가 깊이 지도에서도 보일까?'),
  'Jiyoon Kim, Sanghyeon Lee, Dayoung Noh, Yeongjae Seo, Kyungho Joo',
  t('A monocular model estimates distance from one camera image. Look at the rear of the car in the left column, then find its outline in the depth map below. The question is whether the model still separates the vehicle from the road behind it.','단안 깊이 추정 모델은 카메라 한 대로 얻은 영상에서 거리를 추정합니다. 왼쪽 사진 속 차량의 뒷모습을 찾은 다음, 바로 아래 깊이 지도에서 같은 위치를 보세요. 모델이 차량과 뒤쪽 도로를 얼마나 뚜렷하게 구분하는지가 이 연구의 질문입니다.'),
- `<figure class="paperFig"><div class="sharpGrid">${['ben','adv'].map((v,j)=>`<section><strong>${j?'SHARP':t('Reference','기준 장면')}</strong>${['scene','depth'].map((m,l)=>`<button class="enlarge" aria-label="${j?'SHARP':'Reference'} ${m}"><img width="308" height="96" style="height:auto" src="https://arxiv.org/html/2612.30118v1/sharp_${v}_${m}.png" alt="${t(l?'Estimated depth':'Camera image',l?'깊이 추정 결과':'카메라 영상')}"><span aria-hidden="true">⤢</span></button>`).join('')}</section>`).join('')}</div><figcaption><a class="blue" href="https://arxiv.org/html/2612.30118v1#S1.F1">${t('Fig. 1(b)','그림 1(b)')} ↗</a>　${t('Camera images above, predicted depths below. Panels rearranged for comparison.','위는 카메라 영상, 아래는 깊이 지도입니다. 비교할 수 있도록 원본 패널을 재배치했습니다.')} © Kim et al. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>`,
+ `<figure class="paperFig"><div class="sharpGrid">${['ben','adv'].map((v,j)=>`<section><strong>${j?'SHARP':t('Reference','기준 장면')}</strong>${['scene','depth'].map((m,l)=>`<button class="enlarge" aria-label="${j?'SHARP':'Reference'} ${m}"><img width="308" height="96" style="height:auto" src="studies/sharp_${v}_${m}.jpg" alt="${t(l?'Estimated depth':'Camera image',l?'깊이 추정 결과':'카메라 영상')}"><span aria-hidden="true">⤢</span></button>`).join('')}</section>`).join('')}</div><figcaption><a class="blue" href="https://arxiv.org/html/2612.30118v1#S1.F1">${t('Fig. 1(b)','그림 1(b)')} ↗</a>　${t('Camera images above, predicted depths below. Panels rearranged for comparison.','위는 카메라 영상, 아래는 깊이 지도입니다. 비교할 수 있도록 원본 패널을 재배치했습니다.')} © Kim et al. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>`,
  t('We compared three CNN and five vision transformer models. The mean relative depth difference between the target vehicle and background was 52.7% for the earlier method and 26.9% for SHARP. A smaller gap here means the vehicle is harder to distinguish in the depth map.','CNN 기반 3종과 비전 트랜스포머 기반 5종을 비교했습니다. 차량과 배경 사이의 평균 상대 깊이 차이는 기존 방법에서 52.7%, SHARP에서 26.9%였습니다. 이 값이 작을수록 깊이 지도에서 차량이 배경과 비슷하게 나타납니다.'),
  t('This percentage describes separation in predicted depth. It cannot tell us the probability of a collision or the behavior of an entire driving system.','이 비율은 모델이 추정한 깊이의 차이를 나타냅니다. 이 수치만으로 충돌 확률이나 실제 차량의 제동 여부를 판단할 수는 없습니다.')],
  [t('Does a video benchmark travel from desktop to edge?','데스크톱의 영상 인식 평가 결과가 엣지 장비에서도 같을까?'),
  t('Jiyoon Kim, Dayoung Noh, Yeongjae Seo, Sanghyeon Lee, Dahyun Woo, Kyungho Joo','김지윤, 노다영, 서영재, 이상현, 우다현, 주경호'),
  t('We compared six evaluation methods on an RTX 5090 and a Jetson Orin Nano. On the Jetson we ran the model at three numerical precisions, tracking prediction changes and elapsed time separately.','RTX 5090과 Jetson Orin Nano에서 여섯 가지 평가 방법을 비교했습니다. Jetson에서는 같은 모델의 연산 정밀도를 FP32, FP16, INT8로 바꾸고 예측이 달라진 비율과 소요 시간을 따로 기록했습니다.'),
- fig('edge',1158,426,t('Table 2','표 2'),t('Jetson Orin Nano results. Read down each column to compare precision settings for one method.','Jetson Orin Nano 실험 결과입니다. 같은 열에서 FR 행 세 개를 따라가면 정밀도에 따른 차이를 볼 수 있습니다.')),
+ png('desktop',681,285,t('Table 1','표 1'),t('Desktop results on the RTX 5090.','RTX 5090에서 측정한 데스크톱 평가 결과입니다.'))+fig('edge',1158,426,t('Table 2','표 2'),t('Jetson Orin Nano results. Read down each column to compare precision settings for one method.','Jetson Orin Nano 실험 결과입니다. 같은 열에서 FR 행 세 개를 따라가면 정밀도에 따른 차이를 볼 수 있습니다.')),
  t('For H-Opt, the fooling rate changed from 98.01% to 74.25% between FP32 and INT8. For U3D it stayed at 74.25%. A single precision setting would hide this difference in behavior.','FP32에서 INT8로 바꾸자 H-Opt의 오분류 유도율(FR)은 98.01%에서 74.25%로 달라졌습니다. U3D는 두 조건 모두 74.25%였습니다. 한 가지 정밀도만 평가했다면 두 방법이 배포 조건에 다르게 반응한다는 사실을 놓쳤을 겁니다.'),
  t('A useful comparison names the hardware, precision and timing boundary. The Jetson time in this table measures work on the edge device, so it should be read with that scope in mind.','평가 결과를 비교할 때는 장비와 연산 정밀도, 시간 측정 구간을 함께 확인해야 합니다. 표의 시간은 엣지 장치에서 수행하는 구간을 기준으로 읽어야 합니다.')],
  [t('How does an app action reach an IoT device?','앱에서 누른 버튼은 어떻게 기기 동작으로 이어질까?'),
@@ -52,7 +53,7 @@ function studyNote(i){
  [t('Does timing add information to CAN identifiers?','CAN ID에 시간 간격을 더하면 탐지가 달라질까?'),
  t('Seong-ji Ko, Soo-Kyung Yoo, Yeongjae Seo, Jae-Hyun Jang, Byung Il Kwak','고성지, 유수경, 서영재, 장재현, 곽병일'),
  t('A sequence of CAN identifiers describes which messages appeared and in what order. The gaps between frames describe their rhythm. We compared these features separately and together using a Random Forest.','CAN ID를 순서대로 나열하면 어떤 메시지가 어떤 순서로 등장했는지 알 수 있습니다. 프레임 사이의 시간 간격은 메시지가 얼마나 자주 도착했는지를 보여 줍니다. Random Forest로 두 정보를 따로 사용한 경우와 결합한 경우를 비교했습니다.'),
- paperFig('short',1143,352,3,t('Short sequences of 2–50 frames. The left panel combines the two features.','길이 2~50의 짧은 시퀀스입니다. 왼쪽은 두 특징을 결합한 결과입니다.'))+paperFig('long',1143,354,4,t('Long sequences of 1,000–5,000. Check the horizontal scale before comparing the curves.','길이 1,000~5,000의 긴 시퀀스입니다. 두 그림의 가로축 범위가 다릅니다.')),
+ png('frame',693,141,t('Fig. 1','그림 1'),t('The identifier is a field within a CAN frame.','CAN 프레임에서 식별자가 위치하는 곳입니다.'))+png('window',729,858,t('Fig. 2','그림 2'),t('From recorded frames to observation windows.','수집한 프레임을 관측 구간으로 나누는 과정입니다.'))+paperFig('short',1143,352,3,t('Short sequences of 2–50 frames. The left panel combines the two features.','길이 2~50의 짧은 시퀀스입니다. 왼쪽은 두 특징을 결합한 결과입니다.'))+paperFig('long',1143,354,4,t('Long sequences of 1,000–5,000. Check the horizontal scale before comparing the curves.','길이 1,000~5,000의 긴 시퀀스입니다. 두 그림의 가로축 범위가 다릅니다.')),
  t('The combined features produced the strongest overall separation in the experiments. Extending the observation window did not consistently improve AUC.','실험한 조합 중 ID와 시간 간격을 함께 썼을 때 전반적으로 가장 높은 분류 성능을 보였습니다. 관측 구간을 늘려도 AUC가 계속 높아지지는 않았습니다.'),
  t('An online detector must wait to collect each window. Comparing shorter windows helps reveal how much information is available before that wait becomes costly.','실시간 탐지기는 관측 구간에 해당하는 프레임이 모일 때까지 기다려야 합니다. 짧은 구간에서 얻는 성능을 함께 보면 판단에 필요한 대기 시간을 설계하는 데 도움이 됩니다.')],
  [t('Which training images help segment a kidney tumor?','신장 종양 영역을 구분할 때 어떤 학습 영상이 도움이 될까?'),
@@ -70,7 +71,7 @@ function studyNote(i){
  const [q,authors,lead,visual,result,reading]=notes[i]
  const extra={2:['project-companion','Smart home IoT device security','스마트홈 IoT 기기 보안위협 및 대응기술 연구'],5:['project-monitoring','Smart home service monitoring','안전한 스마트홈 IoT 서비스를 위한 취약점 모니터링 연구'],3:['sendmessage','Journal article','후속 저널 논문'],4:['can-intervals','CAN timing study','CAN 프레임 간격 연구'],6:['can-dataset','CAN dataset','CAN 데이터셋 연구'],0:['video-benchmark','Video benchmark','영상 인식 벤치마킹'],1:['sharp','SHARP','SHARP']}[i]
  const source=studyLinks[i]
- return `<div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#publications">← ${t('All publications','전체 논문')}</a>${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}</aside><article class="page study"><div class="meta"><b>${venue}</b>${t(r,k)}</div><h1>${q}</h1><p>${lead}</p>${visual}<h2>${t('What we found','연구 결과')}</h2><p>${result}</p><h2>${t('How to read it','결과를 읽는 관점')}</h2><p>${reading}</p><h2>${t('Source','논문 정보')}</h2><p><strong>${title}</strong><br>${authors}</p><p class="credit">${t('Visuals excerpted from the paper above. Explanations written for this note.','위 논문에서 시각 자료를 발췌하고 해설을 새로 작성했습니다.')}</p><div class="actions">${source?`<a href="${source}">${[3,4,5].includes(i)?t('Conference program','학회 프로그램'):t('Paper','논문 원문')} ↗</a>`:''}${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}<a href="#publications">${t('All publications','논문 목록')} →</a></div></article></div>`
+ return `<div class="csPaper studyPaper">${studyHeader(i,q,authors)}<section class="csGallery studyGallery"></section><div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#publications">← ${t('All publications','전체 논문')}</a>${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}</aside><article class="page study"><h2 class="studyOverview">${t('Overview','연구 개요')}</h2><p>${lead}</p>${visual}<h2>${t('What we found','연구 결과')}</h2><p>${result}</p><h2>${t('How to read it','결과를 읽는 관점')}</h2><p>${reading}</p>${studyCheck(i)}<h2 class="studySource">${t('Source','논문 정보')}</h2><p><strong>${title}</strong><br>${authors}</p><p class="credit">${t('Visuals excerpted from the paper above. Explanations written for this note.','위 논문에서 시각 자료를 발췌하고 해설을 새로 작성했습니다.')}</p><div class="actions">${source?`<a href="${source}">${[3,4,5].includes(i)?t('Conference program','학회 프로그램'):t('Paper','논문 원문')} ↗</a>`:''}${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}<a href="#publications">${t('All publications','논문 목록')} →</a></div></article></div></div>`
 }
 function ganPanel(){return `<section class="walkthrough medical"><strong>${t('Table 2 • IoU by model','표 2에서 모델별 IoU 비교하기')}</strong><div>${['U-Net 1','U-Net 2','FPN'].map((s,j)=>`<button aria-pressed="${j===0}">${s}</button>`).join('')}</div>${[[58.51,85.70,88.70,90.73],[89.61,88.93,87.49,90.76],[88.98,91.28,89.74,91.41]].map((a,j)=>`<p ${j?'hidden':''}>${a.map((n,l)=>`<span>${(ko?['원본','기하 변형','합성 추가','두 방식 결합']:['Original','Geometric','Synthetic','Both'])[l]} <b>${n.toFixed(2)}%</b></span><meter min="0" max="100" value="${n}"></meter>`).join('')}</p>`).join('')}</section>`}
 function digitalKeySurvey(){
@@ -82,9 +83,8 @@ function digitalKeySurvey(){
  ['1.0','NFC',t('The driver taps the phone against the reader. That gesture tells the car when to start the exchange.','운전자가 스마트폰을 리더기에 갖다 댑니다. 이 동작이 차량과 통신을 시작하는 시점을 알려 줍니다.')],
  ['2.0','NFC + BLE',t('Bluetooth allows the phone to stay in a pocket. The car now has to judge whether a nearby phone is close enough to use the door.','블루투스를 이용하면 스마트폰을 주머니에 넣어 둔 채 접근할 수 있습니다. 차량은 통신 가능한 스마트폰이 문을 열 만큼 가까운지도 판단해야 합니다.')],
  ['3.0','NFC + BLE + UWB',t('Ultra-wideband adds a distance measurement. If that estimate is missing or inconsistent, the vehicle still needs a rule for deciding what to do.','초광대역 통신으로 거리를 측정합니다. 측정값이 없거나 일관되지 않을 때 차량이 어떻게 동작할지도 정해야 합니다.')]]
- return `<div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#conf-kr">← ${t('Korean conferences','국내 학술대회')}</a><a href="#keyless-entry">ACM Computing Surveys →</a><a href="#channel-sounding">IEEE Access →</a></aside>
- <article class="page study"><div class="meta"><b>${venue}</b>${t(r,k)}</div>
- <h1>${t('How does a car know the key is beside the door?','차량은 디지털 키가 문 옆에 있다는 걸 어떻게 알까?')}</h1>
+ return `<div class="csPaper studyPaper">${studyHeader(9,t('How does a car know the key is beside the door?','차량은 디지털 키가 문 옆에 있다는 걸 어떻게 알까?'),t('Yeongjae Seo, Kyungho Joo','서영재, 주경호'))}<section class="csGallery studyGallery"></section><div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#conf-kr">← ${t('Korean conferences','국내 학술대회')}</a><a href="#keyless-entry">ACM Computing Surveys →</a><a href="#channel-sounding">IEEE Access →</a></aside>
+ <article class="page study"><h2 class="studyOverview">${t('Overview','연구 개요')}</h2>
  <p>${t('A phone can answer the car from across a parking space. Should that be enough to unlock the door? In this survey we traced how the move from tapping a phone to walking up with it in a pocket changed what a car needs to verify.','주차 공간 건너편에서도 스마트폰은 차량에 응답할 수 있습니다. 그 응답만으로 문을 열어도 될까요? 이 동향 연구에서는 스마트폰을 차에 갖다 대던 방식에서 주머니에 넣고 다가가는 방식으로 바뀌면서 차량이 확인해야 할 조건이 어떻게 달라졌는지 살펴봤습니다.')}</p>
  <h2>${t('From a tap to automatic entry','태그에서 자동 잠금 해제까지')}</h2>
  <p>${t('Select a version to compare the driver’s gesture with the evidence available to the car. The labels follow the paper’s comparison.','버전을 선택하면 운전자의 동작과 차량이 얻는 정보를 비교할 수 있습니다. 버전 구분은 논문 표 1을 따릅니다.')}</p>
@@ -98,7 +98,108 @@ function digitalKeySurvey(){
  <p>${t('Figure 2 illustrates phase ranging, a different principle from UWB time-of-flight ranging. Both raise a design question. How should the car decide whether the signal supports the distance it reports?','그림 2는 주파수별 위상을 이용하는 예시입니다. UWB에서 신호의 비행시간으로 거리를 구하는 방식과는 원리가 다릅니다. 두 방식 모두 차량이 거리값을 받아들이기 전에 측정에 사용한 신호를 얼마나 신뢰할 수 있는지 판단해야 합니다.')}</p>
  <p>${t('The survey recommends testing decisions in realistic conditions. For example, when a phone is close to the door but the distance estimate is unavailable, a test should record both the missing measurement and the vehicle’s response.','논문에서는 실제 환경을 반영한 검증을 제안했습니다. 예를 들어 스마트폰이 문 옆에 있어도 거리 측정에 실패할 수 있습니다. 이때 측정 실패와 그 뒤 차량이 내린 결정을 함께 기록해야 사용자가 겪는 문제까지 설명할 수 있습니다.')}</p>
  <div class="actions"><a href="#pbr">${t('Explore phase ranging','위상 거리 측정 애니메이션')} →</a><a href="#keyless-entry">${t('Explore the four-layer survey','네 계층으로 살펴본 키리스 엔트리 보안')} →</a></div>
- <h2>${t('Paper and figures','논문과 그림 출처')}</h2><p><strong>${t(en,kr)}</strong><br>${t('Yeongjae Seo and Kyungho Joo','서영재, 주경호')}<br>${t('KSAE Spring Conference 2025, pp. 1960–1961','2025 한국자동차공학회 춘계학술대회 논문집, 1960–1961쪽')}</p>
+ ${studyCheck(9)}<h2 class="studySource">${t('Paper and figures','논문과 그림 출처')}</h2><p><strong>${t(en,kr)}</strong><br>${t('Yeongjae Seo and Kyungho Joo','서영재, 주경호')}<br>${t('KSAE Spring Conference 2025, pp. 1960–1961','2025 한국자동차공학회 춘계학술대회 논문집, 1960–1961쪽')}</p>
  <p class="credit">${t('The KSAE catalog lists “자동차 디지털 키 시스템 대상 보안 위험 연구 동향”. Figures 1 and 2 and Table 1 are excerpted from the authors’ manuscript titled “자동차 디지털 키 시스템의 보안 연구 동향”. Captions were written for this note.','논문 제목은 학회 등록 기록을 따랐습니다. 그림 1, 그림 2와 표 1은 저자 원고 「자동차 디지털 키 시스템의 보안 연구 동향」에서 발췌하고 설명을 새로 작성했습니다.')}</p>
- <div class="actions"><a href="https://www.ksae.org/journal_list/search_index.php?keyfield=&amp;keyword=&amp;kwon_title=JUVDJUI2JTk4JUVBJUIzJTg0JUVEJTk1JTk5JUVDJTg4JUEwJUVCJThDJTgwJUVEJTlBJThD&amp;mode=view&amp;page=241&amp;page_mode=all&amp;sid=57148">${t('KSAE record','학회 등록 정보')} ↗</a><a href="#conf-kr">${t('Korean conferences','국내 학술대회')} →</a></div></article></div>`
+ <div class="actions"><a href="https://www.ksae.org/journal_list/search_index.php?keyfield=&amp;keyword=&amp;kwon_title=JUVDJUI2JTk4JUVBJUIzJTg0JUVEJTk1JTk5JUVDJTg4JUEwJUVCJThDJTgwJUVEJTlBJThD&amp;mode=view&amp;page=241&amp;page_mode=all&amp;sid=57148">${t('KSAE record','학회 등록 정보')} ↗</a><a href="#conf-kr">${t('Korean conferences','국내 학술대회')} →</a></div></article></div></div>`
+}
+// A short interpretation check for each paper, ordered like studyRoutes.
+function studyChecks(){
+ return [
+ [t('What does the depth comparison measure?','깊이 지도의 비교 수치는 무엇을 나타낼까요?'),t('Collision probability','충돌 확률'),t('Vehicle–background separation','차량과 배경의 깊이 차이'),1,t('The comparison uses predicted depth. A driving decision would require additional evidence.','깊이 추정 모델의 출력에서 차량과 배경이 얼마나 구분되는지 비교한 값입니다. 주행 판단에는 별도 검증이 필요합니다.')],
+ [t('Which Jetson result stays at 74.25% at all three precisions?','Jetson에서 세 정밀도 모두 74.25%인 방법은 무엇일까요?'),'U3D','H-Opt',0,t('U3D stays at 74.25%. H-Opt changes from 98.01% to 74.25%, a drop of 23.76 percentage points.','U3D는 세 조건에서 같습니다. H-Opt는 98.01%에서 74.25%로 23.76%p 낮아집니다.')],
+ [t('Which observation confirms that the light switched on?','조명이 켜졌는지 확인하려면 무엇을 관찰해야 할까요?'),t('The app icon','앱 아이콘'),t('The physical lamp','실제 조명'),1,t('The interface can update before the appliance does. Compare the device state with the app event.','화면이 먼저 바뀔 수 있습니다. 앱에서 발생한 이벤트와 실제 기기의 상태를 구분해야 합니다.')],
+ [t('What can still be compared after internal names change?','코드 내부의 이름이 바뀌어도 비교할 수 있는 것은 무엇일까요?'),t('User actions and observable results','사용자 동작과 관찰된 결과'),t('Original function names','원래 함수 이름'),0,t('An observable action provides a reference point across versions. The poster presents this research idea.','같은 사용자 동작을 기준으로 버전별 결과를 비교할 수 있습니다. 포스터에서 제시한 연구 아이디어입니다.')],
+ [t('Can a quiet interval be normal?','메시지가 없는 구간도 정상일 수 있을까요?'),t('Yes, for event-driven traffic','이벤트가 없으면 가능해요'),t('No, always a fault','항상 오류예요'),0,t('An event-driven signal can remain quiet until its triggering condition occurs.','이벤트 기반 메시지는 조건이 충족될 때만 발생하므로 관측 구간에 없을 수도 있습니다.')],
+ [t('The rule ran on time, but the lamp reacted late. Which interval matters?','규칙은 제때 실행됐지만 조명이 늦게 켜졌다면 어느 구간을 봐야 할까요?'),t('Observation to rule','관찰에서 규칙 실행까지'),t('Rule to action','규칙 실행에서 기기 동작까지'),1,t('Compare the rule timestamp with the physical change to isolate execution delay.','규칙이 실행된 시각과 실제 상태가 변한 시각을 비교하면 동작 지연을 구분할 수 있습니다.')],
+ [t('What changes when the same CAN IDs arrive in a different rhythm?','CAN ID 순서가 같은데 도착 리듬이 달라지면 어떤 값이 바뀔까요?'),t('Frame intervals','프레임 간격'),t('ID order','ID 순서'),0,t('The example holds the order fixed. Compare the gaps at the full 100 ms window.','예시에서 ID 순서는 고정됩니다. 관측 구간을 100 ms로 늘리고 두 패턴의 간격을 비교해 보세요.')],
+ [t('Which model gains the most IoU from combining both augmentations?','두 증강 방식을 결합했을 때 원본 대비 IoU 증가 폭이 가장 큰 모델은 무엇일까요?'),'FPN','U-Net 1',1,t('U-Net 1 gains 32.22 percentage points. FPN has the highest final score, but gains 2.43 points.','U-Net 1은 32.22%p 올랐습니다. 최종 IoU가 가장 높은 FPN의 증가 폭은 2.43%p입니다.')],
+ [t('Does identity verification establish consent for a particular transaction?','본인 확인만으로 특정 거래에 대한 동의까지 확인할 수 있을까요?'),t('Yes','예'),t('Check separately','별도로 확인해야 해요'),1,t('Identity establishes who is present. Consent records what that person agreed to.','본인 확인은 누구인지, 거래 동의는 어떤 요청에 동의했는지를 확인하는 절차입니다.')],
+ [t('Which generation adds UWB in Table 1?','표 1에서 UWB가 추가된 세대는 무엇일까요?'),'Digital Key 3.0','Digital Key 2.0',0,t('In this paper, 3.0 adds UWB ranging to NFC and BLE. Key validity remains a separate check.','논문의 분류에서 3.0은 NFC와 BLE에 UWB 거리 측정을 더합니다. 키의 유효성은 따로 확인합니다.')]
+ ]
+}
+function studyHeader(i,question,authors){
+ const [venue,en,kr,r,k]=papers[i]
+ const title=t(en,kr||en)
+ const names=authors.split(', ').map(n=>/^(Yeongjae Seo|서영재)$/.test(n)?`<a href="#about"><strong>${n}</strong></a>`:`<span>${n}</span>`).join(' ')
+ const source=studyLinks[i]
+ return `<section class="csLead"><div class="csVenue"><b>${venue}</b>${t(r,k).replaceAll(' · ',' / ')}</div>
+ <h1>${title.replace('SHARP:', '<span>SHARP:</span>')}</h1><p>${question}</p>
+ <div class="csAuthors ksAuthors">${names}</div>
+ <div class="csLinks">${source?`<a href="${source}">${i===0?'arXiv':[3,4,5].includes(i)?t('Program','학회 프로그램'):t('Paper','논문 원문')} ↗︎</a>`:''}
+ <button data-jump="demo">${t('Interactive','직접 살펴보기')}</button><button data-jump="check">${t('Quick check','이해 확인')}</button><button data-jump="source">${t('Citation','논문 정보')}</button></div></section>`
+}
+function studyCheck(i){
+ const [q,a,b]=studyChecks()[i]
+ return `<section class="studyCheck"><h2>${t('Check your understanding','이해 확인')}</h2><strong>${q}</strong><div class="exButtons">${[a,b].map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div><div class="exRead" role="status" hidden></div></section>`
+}
+function wireStudy(i){
+ const root=$('.studyPaper'),article=root.querySelector('article'),check=root.querySelector('.studyCheck')
+ const tips=[
+  t('Drag the divider, then switch between the camera and depth views.','경계선을 움직인 뒤 카메라 영상과 깊이 지도를 전환해 보세요.'),
+  t('Select a method to compare three Jetson precision settings.','평가 방법을 고르면 Jetson의 세 정밀도별 결과를 비교할 수 있어요.'),
+  t('Select the phone, server or appliance to see what each can confirm.','단말기, 서버, 기기를 눌러 각 위치에서 확인할 수 있는 정보를 비교해 보세요.'),
+  t('Select a region, then play the example to follow an app update.','그림의 영역을 선택하고 아래 예시에서 앱 업데이트 전후를 비교해 보세요.'),
+  t('Choose both channels and shorten the observation window.','함께 보기를 선택하고 관측 구간을 줄여 보세요.'),
+  t('Choose a component, then pause the example when the resident returns.','구성 요소를 고른 뒤 아래 예시에서 사람이 귀가하는 순간 멈춰 보세요.'),
+  t('Set the window to 100 ms, then switch between the two timing patterns.','관측 구간을 100 ms로 맞춘 뒤 두 도착 패턴을 번갈아 선택해 보세요.'),
+  t('Compare training sets for one model, then compare models for one training set.','먼저 모델별 학습 조건을 비교하고, 아래에서 같은 조건의 모델별 점수를 비교해 보세요.'),
+  t('Choose a participant and follow the steps from a visit to a confirmation.','그림에서 참여자를 고르고 방문부터 동의까지의 과정을 재생해 보세요.'),
+  t('Choose a version to highlight its row in Table 1.','버전을 선택해 표 1에서 해당 세대의 통신 방식을 확인해 보세요.')]
+ const targets={demo:article.querySelector('.walkthrough,.explore,.exMap'),check,source:article.querySelector('.studySource')}
+ const hint=document.createElement('div')
+ hint.className='studyHint'
+ hint.textContent=tips[i]
+ const start=targets.demo.closest('figure')||targets.demo
+ start.before(hint)
+ targets.demo=hint
+ root.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+  const el=targets[b.dataset.jump]
+  el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start'})
+ })
+ const answers=check.querySelectorAll('button'),read=check.querySelector('.exRead')
+ const [,,,correct,why]=studyChecks()[i]
+ answers.forEach((b,j)=>b.onclick=()=>{
+  answers.forEach(v=>v.setAttribute('aria-pressed',String(v===b)))
+  read.hidden=false
+  read.textContent=(j===correct?t('Correct. ','맞아요. '):t('Look again. ','다시 살펴보세요. '))+why
+ })
+ const figures=[...article.querySelectorAll('figure.paperFig')]
+ const showcase=root.querySelector('.studyGallery')
+ const panels=figures.map((figure,n)=>{
+  const clone=figure.cloneNode(true)
+  if(!figure.querySelector('.exMap,.exRowMark') && i!==9)figure.hidden=true
+  clone.querySelectorAll('.exMap,.exRowMark').forEach(e=>e.remove())
+  const zoom=clone.querySelector('.exZoom')
+  if(zoom){
+   zoom.classList.remove('exZoom')
+   zoom.replaceChildren(zoom.querySelector('img'))
+   clone.prepend(zoom)
+  }
+  clone.hidden=n!==0
+  showcase.append(clone)
+  return clone
+ })
+ if(panels.length>1){
+  const tabs=document.createElement('div');tabs.className='csSwitch'
+  panels.forEach((panel,n)=>{
+   const b=document.createElement('button')
+   b.textContent=panel.querySelector('figcaption b').textContent
+   b.setAttribute('aria-pressed',String(n===0))
+   b.onclick=()=>panels.forEach((v,j)=>{v.hidden=j!==n;tabs.children[j].setAttribute('aria-pressed',String(j===n))})
+   tabs.append(b)
+  })
+  showcase.prepend(tabs)
+  if(i===6)tabs.children[2].click()
+  if(i===1)tabs.children[1].click()
+ }
+ const source=targets.source
+ const copy=document.createElement('button')
+ copy.className='copyStudy blue'
+ copy.textContent=t('Copy reference','서지 정보 복사')
+ const ref=[...root.querySelector('.csAuthors').children].map(v=>v.textContent).join(', ')+'. '+root.querySelector('h1').textContent+'. '+papers[i][0]+'.'
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(ref);copy.textContent=t('Copied','복사 완료')}
+  catch{const box=document.createElement('textarea');box.readOnly=true;box.value=ref;box.style.width='100%';copy.replaceWith(box);box.select()}
+ }
+ source.nextElementSibling.after(copy)
 }

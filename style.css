@@ -253,3 +253,59 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .sitePhotos img{aspect-ratio:2525/510}
 .sitePhotos .exSpot{padding:0;min-width:0;border:1px solid transparent;border-radius:2px;background:none}
 .sitePhotos .exSpot:hover,.sitePhotos .exSpot[aria-pressed=true],.sitePhotos .exSpot:focus-visible{border:2px solid #1559e6;background:#2667e617;box-shadow:inset 0 0 0 1px #fff;outline-offset:1px}
+
+/* Companion paper pages */
+.studyPaper .csLead h1{font-size:clamp(29px,3.65vw,47px);max-width:1010px;line-height:1.17}
+.studyPaper .csLead h1 span{display:inline}
+.studyPaper .csVenue{line-height:2;text-wrap:balance}
+.studyPaper .csLinks button,.studyPaper .csLinks a{border:1px solid var(--line);border-radius:24px;padding:10px 16px;font:600 14px/1.4 Arial,sans-serif}
+.studyPaper .csLinks button:hover,.studyPaper .csLinks button:first-child{background:var(--blue);color:var(--bg)}
+.studyPaper .csLinks{display:flex;flex-wrap:wrap}
+.studyPaper .csAuthors{gap:5px 16px;font-size:17px}
+.studyPaper .studyOverview{border:0;padding:0;margin-top:0}
+.studyGallery figure[hidden],.studyPaper figure[hidden]{display:none}
+.studyGallery .enlarge{border:0;overflow:hidden}
+.studyGallery .enlarge span{right:2px;top:2px}
+.studyGallery .enlarge img{aspect-ratio:auto!important;max-height:370px;object-fit:contain}
+.studyGallery figcaption{text-wrap:balance;line-height:1.55}
+.studyGallery .sharpGrid img{width:100%;height:auto}
+.studyPaper .copyStudy{border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.studyPaper .studyCheck{background:var(--tint);padding:22px;border-radius:16px;margin:36px 0}
+.studyPaper .studyCheck h2{font-size:18px;margin:0 0 10px;padding:0;color:var(--blue);border:0}
+.studyPaper .studyCheck .exRead{background:var(--bg);margin:12px 0 0}
+.studyPaper .studyCheck .exButtons{margin-bottom:0}
+.studyPaper .exButtons button,.studyPaper .walkthrough button{border-radius:20px}
+.studyPaper .explore>h2{font-size:clamp(23px,3vw,30px)}
+.studyPaper .exScene,.studyPaper .exPlot,.studyPaper .walkthrough{border:1px solid var(--line);border-radius:16px}
+.studyPaper .exScene{background:linear-gradient(140deg,var(--tint),var(--bg));color:var(--text)}
+.studyPaper .exScene svg text{fill:var(--text)}
+.studyPaper .exScene svg g circle{stroke:var(--blue);fill:var(--bg)}
+.studyPaper .exScene svg g.active circle{fill:var(--blue);stroke:var(--blue)}
+.studyPaper .exScene svg g.active text:first-of-type{fill:var(--bg)}
+.studyPaper .exScene .exDot{fill:#07a999}
+.studyPaper .exScene .exNarrate{background:var(--bg);border:1px solid var(--line)}
+.studyPaper .exTop,.studyPaper .exLine button{color:var(--blue);font-weight:600}
+.studyPaper .exLine input,.studyPaper meter{accent-color:var(--blue)}
+.studyPaper .exScene small{color:var(--muted)}
+.studyPaper .exScene svg rect[fill="#244364"]{fill:var(--blue);opacity:.09}
+.studyPaper .exScene svg rect[fill="#54e5cd"]{fill:#009c98}
+.studyPaper .exScene svg rect[fill="#ffce75"]{fill:#ef9029}
+.studyPaper .exPlot i{background:linear-gradient(90deg,#3775ff,#14b8ac)}
+.studyPaper .exRead{border-left:3px solid #22b7b3}
+.studyPaper .exSpot:not(:hover):not([aria-pressed=true]){background:transparent;border:1px solid #4785ef88}
+.studyPaper .exMap img{height:auto}
+@media(max-width:600px){
+.studyPaper .csLinks button,.studyPaper .csLinks a{font-size:13px;padding:8px 12px}
+.studyPaper .csAuthors{font-size:15px;gap:4px 12px}
+.studyPaper .studyCheck{padding:16px}
+.studyPaper .csLead h1{line-height:1.23}
+.studyPaper .csGallery{padding:12px}
+.studyPaper .exScene svg text{font-size:19px}
+.studyPaper .csSwitch button{padding:6px 9px}
+}
+.studyPaper .exScene svg g.active text:last-of-type{fill:var(--blue);font-weight:700}
+.studyPaper .studyHint{background:var(--tint);padding:12px 16px;border-radius:10px;border-left:3px solid var(--blue);font-size:16px;margin:24px 0 14px}
+.studyPaper .studyHint+.explore h2{margin-top:15px;border:0;padding:0}
+.studyPaper .studyHint:focus,.studyPaper .studyCheck:focus,.studyPaper .studySource:focus{outline-offset:5px}
+.studyPaper .studyGallery .sharpGrid .enlarge{padding:3px}
+.studyPaper .studyGallery .sharpGrid .enlarge img{display:block}
