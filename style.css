@@ -309,3 +309,39 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .studyPaper .studyHint:focus,.studyPaper .studyCheck:focus,.studyPaper .studySource:focus{outline-offset:5px}
 .studyPaper .studyGallery .sharpGrid .enlarge{padding:3px}
 .studyPaper .studyGallery .sharpGrid .enlarge img{display:block}
+
+/* Interactive paper figures follow the reader's selected theme. */
+.csPaper .sim{
+ --signal:#007767;--phase:#a45106;--axis:#617b9c;
+ background:linear-gradient(135deg,var(--tint),var(--bg));border:1px solid var(--line);color:var(--text)
+}
+.dark .csPaper .sim{--signal:#67e8d5;--phase:#ffd28a;--axis:#9db7d5}
+.csPaper .simhead b,.csPaper .controls button{color:var(--blue);font-weight:600}
+.csPaper .sim small{color:var(--muted)}
+.csPaper .sim .step{background:var(--bg);color:var(--text);border-left:3px solid #1cb9ad;border-radius:10px;padding:12px 14px;margin:12px 0}
+.csPaper .controls input{accent-color:var(--blue)}
+.csPaper .controls output{color:var(--text);font-variant-numeric:tabular-nums}
+.csPaper .formula{color:var(--signal);border-color:var(--line)}
+.csPaper .sim svg text{fill:var(--text)}
+.csPaper .sim svg [stroke="#79b7ff"]{stroke:var(--blue)}
+.csPaper .sim svg [fill="#79b7ff"]{fill:var(--blue)}
+.csPaper .sim svg [stroke="#54e5cd"]{stroke:var(--signal)}
+.csPaper .sim svg [fill="#54e5cd"]{fill:var(--signal)}
+.csPaper .sim svg [stroke="#ffce75"]{stroke:var(--phase)}
+.csPaper .sim svg [fill="#ffce75"]{fill:var(--phase)}
+.csPaper .sim svg [fill="#101e37"]{fill:var(--bg)}
+.csPaper .sim svg [fill="white"]{fill:var(--text)}
+.csPaper .sim svg [fill="#ffffff40"]{fill:var(--blue);opacity:.22}
+.csPaper .sim svg line:is([stroke="#426181"],[stroke="#527092"],[stroke="#61809c"]){stroke:var(--axis)}
+.csPaper #bars .row i{background:linear-gradient(90deg,#3775ff,#14b8ac);border-radius:5px}
+.csPaper .exButtons button{border-radius:20px}
+.paperReview .reviewProgress{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.paperReview fieldset{background:var(--tint);border:0;border-radius:16px;min-inline-size:0;margin:16px 0;padding:clamp(14px,3vw,23px)}
+.paperReview legend{float:left;width:100%;padding:0;margin-bottom:7px;font-weight:600;line-height:1.6}
+.paperReview legend b{font-size:14px;color:var(--blue);margin-right:6px}
+.paperReview .exButtons{clear:both;margin-bottom:0}
+.paperReview .exRead{background:var(--bg);border-left:3px solid #ed9a37;margin-bottom:0}
+.paperReview .correct{border-color:#14b8ac}
+.paperReview .exRead strong{display:block}
+.paperReview .exRead a{display:inline-block}
+@media(max-width:520px){.csPaper:has(.paperReview) .csLinks{display:flex;gap:7px}.csPaper:has(.paperReview) .csLinks a{padding:8px 12px}}
