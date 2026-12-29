@@ -169,18 +169,12 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .prLink{display:block;position:relative;border-bottom:1px solid var(--line);padding:23px 42px 23px 0;color:var(--muted)}
 .prLink:after{content:'→';position:absolute;right:6px;top:40%;font-size:23px;color:var(--blue)}
 .prLink strong{display:block;color:var(--text);font-size:clamp(19px,3vw,24px);line-height:1.45;margin:5px 0}
-.prLink:hover strong,.prLink i,.prLead b,.prRef a,.prEnd a{color:var(--blue)}
+.prLink:hover strong,.prLink i,.prRef a,.prEnd a{color:var(--blue)}
 .prLink i{font-style:normal;font-size:14px}
 .prLink span,.prInfo,.prRef{font-size:15px;color:var(--muted)}
 .pr.page h1{font-size:clamp(29px,4vw,45px);line-height:1.28}
-.prLead{background:var(--tint);border-left:3px solid var(--blue);padding:18px 24px;margin:30px 0 18px}
-.prLead p{margin:6px 0 0;color:var(--text);font-size:20px}
-.prStep{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
-.prStep>span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tint);color:var(--blue);font:bold 22px Georgia}
-.pr .prStep h2{margin:6px 0 10px;font-size:21px}
-.prStep p{margin:0;line-height:1.8}
 .prEnd{border-top:1px solid var(--line);margin-top:46px;padding-top:18px}
-@media(max-width:550px){.prStep{grid-template-columns:32px 1fr;gap:10px}.prStep>span{width:32px;height:32px;font-size:18px}.prStep p{font-size:16px}.pr .prStep h2{margin-top:2px}.prLead{padding:16px}.prLink small{display:block}}
+@media(max-width:550px){.prLink small{display:block}}
 
 
 /* IEEE Access research page */
@@ -370,30 +364,19 @@ dialog.sourceView{max-width:95vw;padding:16px}
 .projectPaper [id]{scroll-margin-top:56px}
 .prBy{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 16px;margin:0 auto 22px;font-size:16px}
 .prBy span{color:var(--blue);font-weight:600}
-.projectStory .prBy{justify-content:start}
-.prMapHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:16px}
-.prMapHead span{font-size:14px;color:var(--muted)}
-.prTopics,.prResearch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
-.prTopics button{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.4;border:1px solid var(--line);border-radius:12px;font-size:16px;font-weight:600;padding:16px 8px}
-.prTopics small{font:600 13px Arial;color:var(--blue)}
-.prTopics button:hover,#project-read{background:var(--tint)}
-.prTopics button[aria-pressed=true]{color:var(--bg);background:var(--blue);border-color:var(--blue)}
-.prTopics [aria-pressed=true] small{color:inherit}
-#project-read{padding:18px;border-radius:12px;line-height:1.7;font-size:17px}
+#project-results{background:var(--tint);border-radius:15px;padding:clamp(18px,3vw,28px);margin-top:28px}
+.projectPaper #project-results h2{margin:0 0 10px;padding:0;border:0;color:var(--blue)}
+#project-results p{margin:0}
+.projectPaper .csLead{padding-bottom:0}
+.projectPaper .layout{padding-top:36px}
+.prResearch{display:grid;margin:14px 0}
 .projectPaper aside button{display:block;font-size:15px;padding:6px 0;color:var(--muted)}
 .projectPaper aside button:hover{color:var(--blue)}
-.projectPaper .prMilestone h2{display:flex;align-items:center;gap:14px;border:0;padding:0;font-size:24px;margin:0 0 8px}
-.prMilestone h2 span{display:grid;place-items:center;width:36px;height:36px;background:var(--tint);border-radius:10px;color:var(--blue);font-size:17px}
-.prMilestone p{margin:0 0 32px 50px}
 .prResearch{grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:20px}
 .prResearch figure{margin:0}
 .prResearch .enlarge img{height:175px;background:white;object-fit:contain;padding:10px}
 .prResearch figcaption{font-size:16px;margin-top:9px}
 @media(max-width:830px){
 .projectPaper aside{display:none}
-.prTopics button{flex-direction:column;gap:5px;padding:12px 4px;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
-.prTopics{gap:5px}
-.prMilestone p{margin-left:0}
-#project-read{font-size:16px;padding:14px}
 }
 

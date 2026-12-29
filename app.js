@@ -124,7 +124,6 @@ ${h(5)}<p class="credit">${t('Figures 1–9 and 11–14 extracted from the paper
 }</pre><button class="blue" id="copy">${t('Copy BibTeX','BibTeX 복사')}</button></article></div></div>`}
 function chart(){let vals=[[805,1523,1946,551],[383,90,101,1307],[29,28,190,484],[39,33,238,617]][$('#place').selectedIndex];document.querySelectorAll('.row').forEach((r,i)=>{r.querySelector('i').style.width=vals[i]/20+'%';r.querySelector('span').textContent=(vals[i]/1000).toFixed(3)+' m'})}
 function render(keep=false){
- const topic=keep?[...document.querySelectorAll(".prTopics button")].findIndex(b=>b.getAttribute("aria-pressed")==="true"):0
  const surveyState=keep&&$('#ksFrom')?{from:$('#ksFrom').value,to:$('#ksTo').value,layer:[...document.querySelectorAll('#ksTabs button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')}:null
  const activeSlide=keep?Math.max(0,[...document.querySelectorAll('.csSwitch button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')):0
 let id=location.hash.slice(1),study=studyRoutes.indexOf(id),proj=projectRoutes.indexOf(id),pin=patentRoutes.indexOf(id),group=pubIds.includes(id),k=carIds.includes(id)||id==='keyless-entry',a=ids.includes(id)||id==='channel-sounding',place=$('#place')?.selectedIndex||0
@@ -148,7 +147,7 @@ if(pin>=0||study===7||study===9)patentControls()
 exploreNote(a?"channel-sounding":k?"keyless-entry":id)
 if(study>=0 && typeof wireStudy==='function')wireStudy(study,keep?activeSlide:null)
 if(pin>=0)wirePatentPage(pin,activeSlide)
-if(proj>=0)wireProject(proj,topic)
+if(proj>=0)wireProject()
 if(a||k||study>=0||pin>=0)readingTools()
 wire();wave()
 if(sub||group)$('#'+id).scrollIntoView();else if(keep){if(anchor)scrollBy(0,$('#'+anchor).getBoundingClientRect().top-delta)}
