@@ -71,7 +71,7 @@ function studyNote(i){
  const [q,authors,lead,visual,result,reading]=notes[i]
  const extra={2:['project-companion','Smart home IoT device security','스마트홈 IoT 기기 보안위협 및 대응기술 연구'],5:['project-monitoring','Smart home service monitoring','안전한 스마트홈 IoT 서비스를 위한 취약점 모니터링 연구'],3:['sendmessage','Journal article','후속 저널 논문'],4:['can-intervals','CAN timing study','CAN 프레임 간격 연구'],6:['can-dataset','CAN dataset','CAN 데이터셋 연구'],0:['video-benchmark','Video benchmark','영상 인식 벤치마킹'],1:['sharp','SHARP','SHARP']}[i]
  const source=studyLinks[i]
- return `<div class="csPaper studyPaper">${studyHeader(i,q,authors)}<section class="csGallery studyGallery"></section><div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#publications">← ${t('All publications','전체 논문')}</a>${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}</aside><article class="page study"><h2 class="studyOverview">${t('Overview','연구 개요')}</h2><p>${lead}</p>${visual}<h2>${t('What we found','연구 결과')}</h2><p>${result}</p><h2>${t('How to read it','결과를 읽는 관점')}</h2><p>${reading}</p>${studyCheck(i)}<h2 class="studySource">${t('Source','논문 정보')}</h2><p><strong>${title}</strong><br>${authors}</p><p class="credit">${t('Visuals excerpted from the paper above. Explanations written for this note.','위 논문에서 시각 자료를 발췌하고 해설을 새로 작성했습니다.')}</p><div class="actions">${source?`<a href="${source}">${[3,4,5].includes(i)?t('Conference program','학회 프로그램'):t('Paper','논문 원문')} ↗</a>`:''}${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}<a href="#publications">${t('All publications','논문 목록')} →</a></div></article></div></div>`
+ return `<div class="csPaper studyPaper">${studyHeader(i,q,authors)}<section class="csGallery studyGallery"></section><div class="layout"><aside><strong>${t('Research notes','연구 노트')}</strong><a href="#publications">← ${t('All publications','전체 논문')}</a>${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}</aside><article class="page study"><h2 class="studyOverview">${t('Overview','연구 개요')}</h2><p>${lead}</p>${visual}<h2>${t('What we found','연구 결과')}</h2><p>${result}</p><h2>${t('How to read it','결과를 읽는 관점')}</h2><p>${reading}</p><h2 class="studySource">${t('Source','논문 정보')}</h2><p><strong>${title}</strong><br>${authors}</p><p class="credit">${t('Visuals excerpted from the paper above. Explanations written for this note.','위 논문에서 시각 자료를 발췌하고 해설을 새로 작성했습니다.')}</p><div class="actions">${source?`<a href="${source}">${[3,4,5].includes(i)?t('Conference program','학회 프로그램'):t('Paper','논문 원문')} ↗</a>`:''}${extra?`<a href="#${extra[0]}">${t(extra[1],extra[2])} →</a>`:''}<a href="#publications">${t('All publications','논문 목록')} →</a></div></article></div></div>`
 }
 function ganPanel(){return `<section class="walkthrough medical"><strong>${t('Table 2 • IoU by model','표 2에서 모델별 IoU 비교하기')}</strong><div>${['U-Net 1','U-Net 2','FPN'].map((s,j)=>`<button aria-pressed="${j===0}">${s}</button>`).join('')}</div>${[[58.51,85.70,88.70,90.73],[89.61,88.93,87.49,90.76],[88.98,91.28,89.74,91.41]].map((a,j)=>`<p ${j?'hidden':''}>${a.map((n,l)=>`<span>${(ko?['원본','기하 변형','합성 추가','두 방식 결합']:['Original','Geometric','Synthetic','Both'])[l]} <b>${n.toFixed(2)}%</b></span><meter min="0" max="100" value="${n}"></meter>`).join('')}</p>`).join('')}</section>`}
 function digitalKeySurvey(){
@@ -98,7 +98,7 @@ function digitalKeySurvey(){
  <p>${t('Figure 2 illustrates phase ranging, a different principle from UWB time-of-flight ranging. Both raise a design question. How should the car decide whether the signal supports the distance it reports?','그림 2는 주파수별 위상을 이용하는 예시입니다. UWB에서 신호의 비행시간으로 거리를 구하는 방식과는 원리가 다릅니다. 두 방식 모두 차량이 거리값을 받아들이기 전에 측정에 사용한 신호를 얼마나 신뢰할 수 있는지 판단해야 합니다.')}</p>
  <p>${t('The survey recommends testing decisions in realistic conditions. For example, when a phone is close to the door but the distance estimate is unavailable, a test should record both the missing measurement and the vehicle’s response.','논문에서는 실제 환경을 반영한 검증을 제안했습니다. 예를 들어 스마트폰이 문 옆에 있어도 거리 측정에 실패할 수 있습니다. 이때 측정 실패와 그 뒤 차량이 내린 결정을 함께 기록해야 사용자가 겪는 문제까지 설명할 수 있습니다.')}</p>
  <div class="actions"><a href="#pbr">${t('Explore phase ranging','위상 거리 측정 애니메이션')} →</a><a href="#keyless-entry">${t('Explore the four-layer survey','네 계층으로 살펴본 키리스 엔트리 보안')} →</a></div>
- ${studyCheck(9)}<h2 class="studySource">${t('Paper and figures','논문과 그림 출처')}</h2><p><strong>${t(en,kr)}</strong><br>${t('Yeongjae Seo and Kyungho Joo','서영재, 주경호')}<br>${t('KSAE Spring Conference 2025, pp. 1960–1961','2025 한국자동차공학회 춘계학술대회 논문집, 1960–1961쪽')}</p>
+ <h2 class="studySource">${t('Paper and figures','논문과 그림 출처')}</h2><p><strong>${t(en,kr)}</strong><br>${t('Yeongjae Seo and Kyungho Joo','서영재, 주경호')}<br>${t('KSAE Spring Conference 2025, pp. 1960–1961','2025 한국자동차공학회 춘계학술대회 논문집, 1960–1961쪽')}</p>
  <p class="credit">${t('The KSAE catalog lists “자동차 디지털 키 시스템 대상 보안 위험 연구 동향”. Figures 1 and 2 and Table 1 are excerpted from the authors’ manuscript titled “자동차 디지털 키 시스템의 보안 연구 동향”. Captions were written for this note.','논문 제목은 학회 등록 기록을 따랐습니다. 그림 1, 그림 2와 표 1은 저자 원고 「자동차 디지털 키 시스템의 보안 연구 동향」에서 발췌하고 설명을 새로 작성했습니다.')}</p>
  <div class="actions"><a href="https://www.ksae.org/journal_list/search_index.php?keyfield=&amp;keyword=&amp;kwon_title=JUVDJUI2JTk4JUVBJUIzJTg0JUVEJTk1JTk5JUVDJTg4JUEwJUVCJThDJTgwJUVEJTlBJThD&amp;mode=view&amp;page=241&amp;page_mode=all&amp;sid=57148">${t('KSAE record','학회 등록 정보')} ↗</a><a href="#conf-kr">${t('Korean conferences','국내 학술대회')} →</a></div></article></div></div>`
 }
@@ -128,12 +128,8 @@ function studyHeader(i,question,authors){
  <div class="csLinks">${source?`<a href="${source}">${i===0?'arXiv':[3,4,5].includes(i)?t('Program','학회 프로그램'):t('Paper','논문 원문')} ↗︎</a>`:''}
  <button data-jump="demo">${t('Interactive','직접 살펴보기')}</button><button data-jump="check">${t('Quick check','이해 확인')}</button><button data-jump="source">${t('Citation','논문 정보')}</button></div></section>`
 }
-function studyCheck(i){
- const [q,a,b]=studyChecks()[i]
- return `<section class="studyCheck"><h2>${t('Check your understanding','이해 확인')}</h2><strong>${q}</strong><div class="exButtons">${[a,b].map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div><div class="exRead" role="status" hidden></div></section>`
-}
-function wireStudy(i){
- const root=$('.studyPaper'),article=root.querySelector('article'),check=root.querySelector('.studyCheck')
+function wireStudy(i,answers,slide){
+ const root=$('.studyPaper'),article=root.querySelector('article')
  const tips=[
   t('Drag the divider, then switch between the camera and depth views.','경계선을 움직인 뒤 카메라 영상과 깊이 지도를 전환해 보세요.'),
   t('Select a method to compare three Jetson precision settings.','평가 방법을 고르면 Jetson의 세 정밀도별 결과를 비교할 수 있어요.'),
@@ -145,24 +141,30 @@ function wireStudy(i){
   t('Compare training sets for one model, then compare models for one training set.','먼저 모델별 학습 조건을 비교하고, 아래에서 같은 조건의 모델별 점수를 비교해 보세요.'),
   t('Choose a participant and follow the steps from a visit to a confirmation.','그림에서 참여자를 고르고 방문부터 동의까지의 과정을 재생해 보세요.'),
   t('Choose a version to highlight its row in Table 1.','버전을 선택해 표 1에서 해당 세대의 통신 방식을 확인해 보세요.')]
- const targets={demo:article.querySelector('.walkthrough,.explore,.exMap'),check,source:article.querySelector('.studySource')}
+ const targets={demo:article.querySelector('.walkthrough,.explore,.exMap'),source:article.querySelector('.studySource')}
  const hint=document.createElement('div')
  hint.className='studyHint'
  hint.textContent=tips[i]
  const start=targets.demo.closest('figure')||targets.demo
  start.before(hint)
  targets.demo=hint
- root.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
-  const el=targets[b.dataset.jump]
-  el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start'})
- })
- const answers=check.querySelectorAll('button'),read=check.querySelector('.exRead')
- const [,,,correct,why]=studyChecks()[i]
- answers.forEach((b,j)=>b.onclick=()=>{
-  answers.forEach(v=>v.setAttribute('aria-pressed',String(v===b)))
-  read.hidden=false
-  read.textContent=(j===correct?t('Correct. ','맞아요. '):t('Look again. ','다시 살펴보세요. '))+why
- })
+ const [question,a,b,right,why]=studyChecks()[i]
+ const questions=[['note-demo',question,[a,b],right,why],...studyExtras(i)]
+ setupNote(root,targets,questions,answers)
+ noteGallery(root,article,i,slide??(i===6?2:i===1?1:0))
+ const source=targets.source
+ const copy=document.createElement('button')
+ copy.className='copyStudy blue'
+ copy.textContent=t('Copy reference','서지 정보 복사')
+ const ref=[...root.querySelector('.csAuthors').children].map(v=>v.textContent).join(', ')+'. '+root.querySelector('h1').textContent+'. '+papers[i][0]+'.'
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(ref);copy.textContent=t('Copied','복사 완료')}
+  catch{const box=document.createElement('textarea');box.readOnly=true;box.value=ref;box.style.width='100%';copy.replaceWith(box);box.select()}
+ }
+ source.nextElementSibling.after(copy)
+}
+
+function noteGallery(root,article,i,slide){
  const figures=[...article.querySelectorAll('figure.paperFig')]
  const showcase=root.querySelector('.studyGallery')
  const panels=figures.map((figure,n)=>{
@@ -185,21 +187,84 @@ function wireStudy(i){
    const b=document.createElement('button')
    b.textContent=panel.querySelector('figcaption b').textContent
    b.setAttribute('aria-pressed',String(n===0))
+   panel.id='note-panel-'+n
+   b.setAttribute('aria-controls',panel.id)
    b.onclick=()=>panels.forEach((v,j)=>{v.hidden=j!==n;tabs.children[j].setAttribute('aria-pressed',String(j===n))})
    tabs.append(b)
   })
   showcase.prepend(tabs)
-  if(i===6)tabs.children[2].click()
-  if(i===1)tabs.children[1].click()
+  tabs.children[slide]?.click()
  }
- const source=targets.source
- const copy=document.createElement('button')
- copy.className='copyStudy blue'
- copy.textContent=t('Copy reference','서지 정보 복사')
- const ref=[...root.querySelector('.csAuthors').children].map(v=>v.textContent).join(', ')+'. '+root.querySelector('h1').textContent+'. '+papers[i][0]+'.'
- copy.onclick=async()=>{
-  try{await navigator.clipboard.writeText(ref);copy.textContent=t('Copied','복사 완료')}
-  catch{const box=document.createElement('textarea');box.readOnly=true;box.value=ref;box.style.width='100%';copy.replaceWith(box);box.select()}
- }
- source.nextElementSibling.after(copy)
 }
+
+function jumpTo(el){
+ el.tabIndex=-1
+ el.focus({preventScroll:true})
+ el.scrollIntoView({block:'start'})
+}
+function setupNote(root,targets,questions,answers){
+ targets.demo.id='note-demo'
+ root.querySelector('.studyOverview').id='note-intro'
+ renderQuestions(questions,answers,false,targets.source)
+ targets.check=root.querySelector('.paperReview')
+ root.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jumpTo(targets[b.dataset.jump]))
+}
+function readingTools(){
+ const tabs=$('.csSwitch')
+ if(tabs)tabs.onkeydown=e=>{
+  const buttons=[...tabs.querySelectorAll('button')],n=buttons.indexOf(e.target)
+  if(n<0)return
+  const j={ArrowLeft:(n+buttons.length-1)%buttons.length,ArrowRight:(n+1)%buttons.length,Home:0,End:buttons.length-1}[e.key]
+  if(j===undefined)return
+  e.preventDefault();buttons[j].click();buttons[j].focus()
+ }
+ const review=$('.paperReview')
+ const nav=document.createElement('div')
+ nav.className='noteNav'
+ const gallery=$('.csGallery')
+ for(const [label,el] of [[t('Figures','그림'),gallery],[t('Interactive','작동 예시'),$('#note-demo')||$('.sim')],[t('Top','맨 위'),$('.csLead')]]){
+  if(!el)continue
+  const b=document.createElement('button')
+  b.textContent=label;b.onclick=()=>jumpTo(el);nav.append(b)
+ }
+ review.after(nav)
+}
+function noteQuestion(q,yes,no,why,pos=0,link='note-intro'){
+ return [link,q,pos?[no,yes]:[yes,no],pos,why]
+}
+function studyExtras(i){
+ const q=noteQuestion
+ return [
+ [
+ q(t('What does the smaller gap of 26.9% imply?','깊이 차이가 26.9%로 작아지면 무엇을 의미할까요?'),t('Less separation','차량과 배경이 덜 구분됨'),t('A shorter physical distance','실제 차량 간 거리 감소'),t('The estimated depth of the vehicle is closer to that of the background.','차량과 배경의 추정 깊이가 더 비슷해진다는 의미입니다.')),
+ q(t('Which view shows the estimated distance?','추정 거리를 확인할 화면은 어느 쪽일까요?'),t('Depth map','깊이 지도'),t('Camera image','카메라 영상'),t('The depth map encodes the model’s estimate at each pixel.','깊이 지도는 픽셀마다 모델이 추정한 깊이를 보여 줍니다.'),1,'note-demo')],
+ [
+ q(t('How far did H-Opt fall from FP32 to INT8?','H-Opt의 FP32와 INT8 결과는 몇 %p 차이일까요?'),'23.76%p','74.25%p',t('Subtract 74.25 from 98.01 to compare rates in percentage points.','두 비율 98.01%와 74.25%의 차이는 23.76%p입니다.'),1,'note-demo'),
+ q(t('What makes a runtime comparison meaningful?','실행 시간을 비교할 때 무엇을 맞춰야 할까요?'),t('Hardware and timing boundaries','장비와 측정 구간'),t('Model name alone','모델 이름만'),t('Different stages can contribute to the reported time.','어느 처리 단계까지 포함했는지에 따라 실행 시간이 달라집니다.'))],
+ [
+ q(t('How many commercial apps were included?','평가에 사용한 상용 앱은 몇 개일까요?'),'5','6',t('The team evaluated five commercial apps and one in-house app.','상용 앱 5개와 연구팀이 만든 앱 1개를 평가했습니다.'),1),
+ q(t('Does a result automatically apply after an update?','업데이트 후에도 기존 평가가 그대로 유효할까요?'),t('Recheck the version','버전별 재확인 필요'),t('Always','항상 유효'),t('App behavior can change across releases.','버전이 바뀌면 같은 버튼의 동작도 달라질 수 있습니다.'))],
+ [
+ q(t('What did the 2023 poster present?','2023년 포스터는 무엇을 제시했나요?'),t('A research idea','연구 아이디어'),t('The 2025 evaluation','2025년 평가 결과'),t('The commercial app evaluation appears in the later article.','상용 앱 평가 결과는 후속 저널 논문에 실렸습니다.'),1),
+ q(t('What can stay familiar after an update?','업데이트 뒤에도 사용자에게 익숙하게 남을 수 있는 것은 무엇일까요?'),t('The light switch','조명 스위치'),t('Every internal name','모든 내부 식별자'),t('The same control can remain visible across code changes.','내부 코드가 바뀌어도 사용자에게는 같은 조작 화면이 보일 수 있습니다.'),0,'note-demo')],
+ [
+ q(t('What triggers an event-driven message?','이벤트 기반 메시지는 언제 발생하나요?'),t('A qualifying event','특정 사건 발생 시'),t('Every fixed interval','항상 일정한 간격마다'),t('The trigger determines when a message appears.','설정된 조건이 충족된 시점에 메시지가 나타납니다.'),1,'note-demo'),
+ q(t('What should a dataset comparison document?','데이터셋을 비교할 때 무엇을 기록해야 할까요?'),t('Event mix and controller states','이벤트 구성과 제어기 상태'),t('Only the file size','파일 크기만'),t('Different operating conditions change which messages are expected.','운행 조건에 따라 정상적으로 예상되는 메시지도 달라집니다.'))],
+ [
+ q(t('The sensor report arrives late. Which stage is delayed?','센서의 관측 결과가 늦게 도착하면 어디에서 지연이 생긴 걸까요?'),t('Reporting','정보 전달'),t('Lamp operation','조명 동작'),t('The rule receives an older observation.','규칙은 과거 상태를 뒤늦게 전달받습니다.')),
+ q(t('Which record separates the two delays?','두 지연을 구분하려면 어떤 기록이 필요할까요?'),t('Observation, rule and action times','관측, 규칙 실행, 동작 시각'),t('Final lamp state only','최종 조명 상태만'),t('The rule timestamp divides the two intervals.','규칙 실행 시각을 기준으로 앞뒤 구간을 비교합니다.'),1,'note-demo')],
+ [
+ q(t('What is the cost of a longer observation window?','관측 구간을 늘리면 어떤 비용이 생길까요?'),t('Longer wait for data','데이터 수집 대기 시간 증가'),t('Changed CAN IDs','CAN ID 변경'),t('A complete window takes time to collect.','구간을 채울 때까지 판단을 기다려야 합니다.'),1,'note-demo'),
+ q(t('Which features worked best together here?','이 실험에서 함께 사용했을 때 가장 잘 구분된 특징은 무엇일까요?'),t('Order and intervals','순서와 간격'),t('Order alone','순서만'),t('Time gaps add information to the identifier sequence.','ID 순서가 같아도 도착 간격에서 차이가 드러납니다.'))],
+ [
+ q(t('What does IoU compare?','IoU는 무엇을 비교하나요?'),t('Overlap of two regions','두 영역의 겹침'),t('Training duration','학습 시간'),t('IoU divides the intersection area by the union area.','예측 영역과 정답 영역의 교집합 면적을 합집합 면적으로 나눕니다.')),
+ q(t('Which training condition led all three models?','세 모델에서 모두 IoU가 가장 높은 학습 조건은 무엇일까요?'),t('Combined augmentation','두 증강 방식 결합'),t('Original data alone','원본 데이터만'),t('All three peaked with both augmentations on this dataset.','이 데이터셋에서는 두 방식을 결합했을 때 세 모델 모두 최고점을 기록했습니다.'),1,'note-demo')],
+ [
+ q(t('What does identity verification establish?','본인 확인으로 무엇을 알 수 있을까요?'),t('Who made the request','요청한 사람'),t('The agreed amount','동의한 금액'),t('Transaction details need their own confirmation.','거래 금액 등 세부 사항은 별도로 확인해야 합니다.'),0,'note-demo'),
+ q(t('Does a request involve multiple service layers?','거래 요청은 여러 서비스 계층을 거치나요?'),t('Yes','예'),t('Only the avatar','아바타만 관여'),t('The review covers networks, systems, data and services.','논문은 네트워크, 시스템, 데이터와 서비스에 걸쳐 보호 조치를 분류합니다.'),1)],
+ [
+ q(t('What does a valid reply help establish?','유효한 응답으로 확인할 수 있는 것은 무엇일까요?'),t('Participation of the key','등록된 키의 참여'),t('Exact distance','정확한 거리'),t('Distance requires a separate measurement.','거리 정보는 별도로 측정해야 합니다.'),1),
+ q(t('Which radios remain in version 3.0 alongside UWB?','표에서 3.0이 UWB와 함께 사용하는 통신 방식은 무엇일까요?'),'NFC + BLE',t('NFC only','NFC만'),t('Table 1 lists all three for version 3.0.','표 1의 3.0 행에 세 방식이 함께 나옵니다.'),0,'note-demo')]
+ ][i]
+}
+

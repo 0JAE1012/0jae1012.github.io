@@ -133,15 +133,22 @@ function paperReview(survey,previous){
   ['rtt',t('The full exchange takes 73.3 ns including a 40 ns reply delay. How long did the signal travel one way?','전체 왕복 시간 73.3 ns 중 응답 대기가 40 ns입니다. 신호가 한 방향으로 이동한 시간은 얼마일까요?'),['16.65 ns','33.3 ns'],0,t('Subtract the 40 ns wait. The remaining 33.3 ns covers both directions, so one leg takes 16.65 ns.','응답 대기 시간을 빼면 왕복 전파 시간은 33.3 ns입니다. 양방향 이동 시간이 같다고 보면 편도는 16.65 ns입니다.')],
   ['site',t('At 5 m, where did Pixel 9 have a smaller mean absolute error?','5 m 거리에서 Pixel 9의 평균 절대 오차가 더 작았던 장소는 어디일까요?'),[t('Corridor','복도'),t('Underground garage','지하주차장')],1,t('The mean absolute error was 0.101 m in the garage and 1.946 m in the corridor. Other devices showed different patterns.','지하주차장에서는 0.101 m, 복도에서는 1.946 m였습니다. 다른 기기에서도 같은 순서가 나타나는지 그래프에서 비교해 보세요.')]
  ]
- const id=survey?'keys-review':'cs-review',label=t('Quick check','이해 확인')
+ renderQuestions(questions,previous,survey)
+}
+function renderQuestions(questions,previous,survey,source){
+ const id=source?'note-review':survey?'keys-review':'cs-review',label=t('Quick check','이해 확인')
  const section=document.createElement('section')
  section.id=id
  section.className='paperReview'
  section.innerHTML=`<h2>${label}</h2><div class="reviewProgress"><output aria-live="polite"></output><button class="blue">${t('Try again','다시 풀기')} ↺</button></div>`+
  questions.map(([link,q,answers],n)=>`<fieldset><legend><b>0${n+1}</b> ${q}</legend><div class="exButtons">${answers.map(a=>`<button type="button" aria-pressed="false">${a}</button>`).join('')}</div><div class="exRead" role="status" hidden></div></fieldset>`).join('')
- const cite=$(survey?'#keys-cite':'#citation')
+ const cite=source||$(survey?'#keys-cite':'#citation')
  cite.before(section)
- for(const parent of [$('.csLinks'),$('aside')]){
+ if(source)section.onclick=e=>{
+  const link=e.target.closest('a')
+  if(link){e.preventDefault();jumpTo(document.getElementById(link.hash.slice(1)))}
+ }
+ else for(const parent of [$('.csLinks'),$('aside')]){
   const a=document.createElement('a')
   a.href='#'+id;a.textContent=label
   parent.querySelector('a[href="#'+cite.id+'"]').before(a)
@@ -180,7 +187,7 @@ $('#lang').textContent=ko?'EN':'한국어'
 const sub=['patents','awards','skills'].includes(id)
 const kNoteActive=k;const page=proj>=0?'projects':study>=0||group?'publications':sub?'cv':id
 $('#links').innerHTML=navItems.map(([k,en,kr])=>'<a href="#'+k+'" class="'+(k===(a||kNoteActive?'publications':pin>=0?'':page)?'on':'')+'">'+t(en,kr)+'</a>').join('')
-$('main').innerHTML=study>=0?studyNote(study):pin>=0?patentNote(pin):k?keyNote():a?note():page==='about'?about():page==='publications'?pubs():page==='projects'?projects(proj):page==='disclosures'?disclosures():page==='cv'?cv():home()
+$('main').innerHTML=study>=0?studyNote(study):pin>=0?patentPage(pin):k?keyNote():a?note():page==='about'?about():page==='publications'?pubs():page==='projects'?projects(proj):page==='disclosures'?disclosures():page==='cv'?cv():home()
 if(k){
  $('article.keys').insertAdjacentHTML('beforeend',csurCoverage())
  if(typeof wireSurvey==='function'){selectPaperSlide(activeSlide);wireSurvey(surveyState)}
@@ -191,7 +198,9 @@ if(a){selectPaperSlide(activeSlide);$('#place').selectedIndex=place;$('#place').
 if(pin>=0||study===7||study===9)patentControls()
 exploreNote(a?"channel-sounding":k?"keyless-entry":id)
 if(a||k)paperReview(k,answers)
-if(study>=0 && typeof wireStudy==='function')wireStudy(study)
+if(study>=0 && typeof wireStudy==='function')wireStudy(study,answers,keep?activeSlide:null)
+if(pin>=0)wirePatentPage(pin,answers,activeSlide)
+if(a||k||study>=0||pin>=0)readingTools()
 wire();wave()
 if(sub||group)$('#'+id).scrollIntoView();else if(keep){if(anchor)scrollBy(0,$('#'+anchor).getBoundingClientRect().top-delta)}
 else if(ids.includes(id)||carIds.includes(id))$('#'+id).scrollIntoView();else scrollTo(0,0)

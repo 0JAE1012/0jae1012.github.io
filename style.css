@@ -345,3 +345,30 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .paperReview .exRead strong{display:block}
 .paperReview .exRead a{display:inline-block}
 @media(max-width:520px){.csPaper:has(.paperReview) .csLinks{display:flex;gap:7px}.csPaper:has(.paperReview) .csLinks a{padding:8px 12px}}
+
+.csPaper :is(.csGallery,.csLead,.paperReview,.studySource,.studyOverview,.exScene,.lagPreset){scroll-margin-top:86px}
+.csPaper .csLead h1{text-wrap:balance;overflow-wrap:anywhere}
+:lang(ko) .csPaper :is(h1,h2,legend,figcaption,p){word-break:keep-all;overflow-wrap:anywhere}
+.noteNav,.patState{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.noteNav button,.patState div{background:var(--tint);color:var(--blue);border-radius:12px;padding:10px 14px;font-size:15px}
+.patState div{background:var(--bg);color:var(--muted);flex:1;text-align:center;padding:10px 5px;font-size:14px}
+.patState b{display:block;color:var(--blue);font-size:16px}
+.patentPaper .ioDemo{background:var(--tint);color:var(--text);border:1px solid var(--line)}
+.patentPaper .ioDemo svg text{fill:var(--blue)}
+.patentPaper .ioDemo .ioMsg{fill:var(--blue)}
+.patentPaper .ioRow input{accent-color:var(--blue)}
+.patentPaper .ioRow :is(output,button){color:var(--blue);font-weight:600}
+.patentPaper .ioStatus{background:var(--bg)}
+.patentPaper .ioDemo small{color:var(--muted)}
+.patentPaper .ioMap img{max-height:none!important;aspect-ratio:auto!important;height:auto}
+.patentPaper .studyGallery:has(.ioFigure){max-width:720px}
+.patentPaper .studyGallery h2{margin:0;font-size:22px}
+.patentPaper .ioRoles{margin-bottom:0}
+.csPaper button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:650px){
+.csPaper .csSwitch button,.noteNav button,.paperReview button{min-height:42px}
+.csPaper .paperReview .exButtons button{flex:1 1 auto;white-space:normal;overflow-wrap:anywhere}
+.csPaper .csLead h1{font-size:clamp(24px,6.6vw,32px)}
+.patState b{font-size:14px}
+}
+
