@@ -19,7 +19,21 @@ function wave(){
 }
 const meta=()=>'<div class="meta"><b>IEEE Access</b>'+t('December 28, 2026','2026년 12월 28일')+'</div>'
 const cover='<img class="cover" src="cover.svg" alt="Bluetooth Channel Sounding">'
+function csurCoverage(onHome=false){
+ const url='https://news.unn.net/news/articleView.html?idxno=603347'
+ const heading=onHome?t('News','언론 소식'):t('Media Coverage','언론 보도')
+ const title=t('Automotive smart key and digital key security research featured in UNN','차량 스마트키와 디지털 키 보안 연구, 한국대학신문에 소개')
+ return `<section style="margin-bottom:${onHome?'48px':'0'}">
+ <h2 class="label">${heading}</h2>
+ <div class="pub" style="padding:20px 0;border:0">
+ <div class="meta" style="flex-wrap:wrap"><time datetime="2026-12-28">2026.12.28</time><b>${t('University News (UNN)','한국대학신문')}</b></div>
+ <h3 style="font-size:clamp(21px,2vw,26px);line-height:1.35"><a href="${url}" target="_blank" rel="noopener noreferrer" hreflang="ko">${title} ↗</a></h3>
+ ${onHome?t('As joint first authors, Kyungho Joo and I analyzed 44 attacks and 59 countermeasures in our ACM Computing Surveys paper.','주경호 교수와 공동 제1저자로 참여한 ACM Computing Surveys 논문에서 공격 기법 44개와 대응 기법 59개를 분석했습니다.'):t('Article in Korean','김연주 기자')}
+ <div class="actions"><a href="${url}" target="_blank" rel="noopener noreferrer" hreflang="ko">${t('Read coverage in Korean','기사 원문')} ↗</a>${onHome?`<a href="#keyless-entry">${t('Research note','논문 상세')} →</a>`:''}</div>
+ </div></section>`
+}
 function home(){return `<section class="hero"><canvas id="wave" aria-hidden="true"></canvas><h1>0JAE</h1><p>${t('I’m <strong>Yeongjae Seo</strong>, a PhD student at Soongsil University’s COMMSEC Lab. I study wireless security, secure ranging, and automotive digital keys.','숭실대학교 COMMSEC Lab 박사과정 서영재입니다. 무선 통신 보안과 안전한 거리 측정, 자동차 디지털 키를 연구합니다.')}</p><div class="actions"><a href="#about">${t('About me','연구자 소개')} →</a><a href="#publications">${t('Publications','논문 목록')} →</a></div></section>
+${csurCoverage(true)}
 <h2 class="label">${t('Research notes','연구 노트')}</h2>
 ${keyCard()}
 <a class="post" href="#channel-sounding">${cover}<div>${meta()}<h3>${t('How Accurate and Secure Is Bluetooth Channel Sounding?','Bluetooth Channel Sounding은 얼마나 정확하고 안전할까?')}</h3><p>${t('We tested four devices to see how location and motion affect distance estimates, and when a security check can miss a misleading signal.','네 기기에서 장소와 움직임에 따라 거리 오차가 어떻게 달라지는지, 어떤 조건에서 이상 신호를 구별하기 어려운지 살펴봤습니다.')}</p><span class="more">${t('Read article','글 읽기')} →</span></div></a><div class="actions"><a href="#publications">${t('Explore all 12 papers and research notes','논문 12편과 연구 노트 전체 보기')} →</a></div>${patentIndex()}${highlights()}`}
@@ -93,6 +107,7 @@ const sub=['patents','awards','skills'].includes(id)
 const kNoteActive=k;const page=proj>=0?'projects':study>=0||group?'publications':sub?'cv':id
 $('#links').innerHTML=navItems.map(([k,en,kr])=>'<a href="#'+k+'" class="'+(k===(a||kNoteActive||pin>=0?'':page)?'on':'')+'">'+t(en,kr)+'</a>').join('')
 $('main').innerHTML=study>=0?studyNote(study):pin>=0?patentNote(pin):k?keyNote():a?note():page==='about'?about():page==='publications'?pubs():page==='projects'?projects(proj):page==='disclosures'?disclosures():page==='cv'?cv():home()
+if(k)$('article.keys').insertAdjacentHTML('beforeend',csurCoverage())
 if(page==='cv')$('#printCV').onclick=()=>window.print()
 document.title=$('h1').textContent+' | '+(id?'0JAE':'Wireless Security')
 if(a){$('#place').selectedIndex=place;$('#place').onchange=chart;chart()}if(a||k){$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent=t('Copied!','복사 완료')}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=t('Press Ctrl/Cmd + C','Ctrl/Cmd + C로 복사하세요')}}}
