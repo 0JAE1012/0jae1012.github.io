@@ -51,7 +51,7 @@ function accessIntro(){
  <div class="csVenue"><b>IEEE Access</b> Vol. 14 &nbsp; / &nbsp; <time datetime="2026-07-08">${t('8 July 2026','2026년 7월 8일')}</time></div>
  <h1>On the Performance and Security of <span>Bluetooth Channel Sounding</span></h1>
  <p>${t('How accurately do commercial devices measure distance, and how reliably can a receiver detect misleading signals?','상용 기기는 거리를 얼마나 정확히 측정하고, 수신기는 이상 신호를 얼마나 잘 구별할까요?')}</p>
- <div class="csAuthors"><strong>${t('Yeongjae Seo','서영재')}</strong> &ensp; ${t('Kyungho Joo','주경호')}<sup>†</sup></div>
+ <div class="csAuthors" style="display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:8px"><a href="#about" style="display:inline-flex;align-items:center;gap:10px"><img src="yeongjae-seo.svg" width="58" height="58" alt="" style="border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line)"><strong>${t('Yeongjae Seo','서영재')}</strong></a><span>${t('Kyungho Joo','주경호')}<sup>†</sup></span></div>
  <div class="csAff">${t('Soongsil University','숭실대학교')} &nbsp; / &nbsp; COMMSEC Lab <span>† ${t('Corresponding author','교신저자')}</span></div>
  <div class="csLinks"><a href="${doi}">${t('Paper','논문 원문')} ↗︎</a><a href="#pbr">PBR</a><a href="#rtt">RTT</a><a href="#site">${t('Results','실험 결과')}</a><a href="#security">${t('Security','보안 평가')}</a><a href="#citation">BibTeX</a></div>
  </section>
