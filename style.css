@@ -270,10 +270,6 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .studyGallery figcaption{text-wrap:balance;line-height:1.55}
 .studyGallery .sharpGrid img{width:100%;height:auto}
 .studyPaper .copyStudy{border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
-.studyPaper .studyCheck{background:var(--tint);padding:22px;border-radius:16px;margin:36px 0}
-.studyPaper .studyCheck h2{font-size:18px;margin:0 0 10px;padding:0;color:var(--blue);border:0}
-.studyPaper .studyCheck .exRead{background:var(--bg);margin:12px 0 0}
-.studyPaper .studyCheck .exButtons{margin-bottom:0}
 .studyPaper .exButtons button,.studyPaper .walkthrough button{border-radius:20px}
 .studyPaper .explore>h2{font-size:clamp(23px,3vw,30px)}
 .studyPaper .exScene,.studyPaper .exPlot,.studyPaper .walkthrough{border:1px solid var(--line);border-radius:16px}
@@ -297,7 +293,6 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 @media(max-width:600px){
 .studyPaper .csLinks button,.studyPaper .csLinks a{font-size:13px;padding:8px 12px}
 .studyPaper .csAuthors{font-size:15px;gap:4px 12px}
-.studyPaper .studyCheck{padding:16px}
 .studyPaper .csLead h1{line-height:1.23}
 .studyPaper .csGallery{padding:12px}
 .studyPaper .exScene svg text{font-size:19px}
@@ -306,7 +301,7 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .studyPaper .exScene svg g.active text:last-of-type{fill:var(--blue);font-weight:700}
 .studyPaper .studyHint{background:var(--tint);padding:12px 16px;border-radius:10px;border-left:3px solid var(--blue);font-size:16px;margin:24px 0 14px}
 .studyPaper .studyHint+.explore h2{margin-top:15px;border:0;padding:0}
-.studyPaper .studyHint:focus,.studyPaper .studyCheck:focus,.studyPaper .studySource:focus{outline-offset:5px}
+.studyPaper .studyHint:focus,.studyPaper .studySource:focus{outline-offset:5px}
 .studyPaper .studyGallery .sharpGrid .enlarge{padding:3px}
 .studyPaper .studyGallery .sharpGrid .enlarge img{display:block}
 
@@ -335,18 +330,9 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .csPaper .sim svg line:is([stroke="#426181"],[stroke="#527092"],[stroke="#61809c"]){stroke:var(--axis)}
 .csPaper #bars .row i{background:linear-gradient(90deg,#3775ff,#14b8ac);border-radius:5px}
 .csPaper .exButtons button{border-radius:20px}
-.paperReview .reviewProgress{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-.paperReview fieldset{background:var(--tint);border:0;border-radius:16px;min-inline-size:0;margin:16px 0;padding:clamp(14px,3vw,23px)}
-.paperReview legend{float:left;width:100%;padding:0;margin-bottom:7px;font-weight:600;line-height:1.6}
-.paperReview legend b{font-size:14px;color:var(--blue);margin-right:6px}
-.paperReview .exButtons{clear:both;margin-bottom:0}
-.paperReview .exRead{background:var(--bg);border-left:3px solid #ed9a37;margin-bottom:0}
-.paperReview .correct{border-color:#14b8ac}
-.paperReview .exRead strong{display:block}
-.paperReview .exRead a{display:inline-block}
-@media(max-width:520px){.csPaper:has(.paperReview) .csLinks{display:flex;gap:7px}.csPaper:has(.paperReview) .csLinks a{padding:8px 12px}}
+@media(max-width:520px){.csPaper .csLinks{display:flex;gap:7px}.csPaper .csLinks a{padding:8px 12px}}
 
-.csPaper :is(.csGallery,.csLead,.paperReview,.studySource,.studyOverview,.exScene,.lagPreset){scroll-margin-top:86px}
+.csPaper :is(.csGallery,.csLead,.studySource,.studyOverview,.exScene,.lagPreset){scroll-margin-top:86px}
 .csPaper .csLead h1{text-wrap:balance;overflow-wrap:anywhere}
 :lang(ko) .csPaper :is(h1,h2,legend,figcaption,p){word-break:keep-all;overflow-wrap:anywhere}
 .noteNav,.patState{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
@@ -366,8 +352,7 @@ article .credit{font-size:14px}article .credit a{text-decoration:underline}
 .patentPaper .ioRoles{margin-bottom:0}
 .csPaper button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:650px){
-.csPaper .csSwitch button,.noteNav button,.paperReview button{min-height:42px}
-.csPaper .paperReview .exButtons button{flex:1 1 auto;white-space:normal;overflow-wrap:anywhere}
+.csPaper .csSwitch button,.noteNav button{min-height:42px}
 .csPaper .csLead h1{font-size:clamp(24px,6.6vw,32px)}
 .patState b{font-size:14px}
 }

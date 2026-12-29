@@ -123,60 +123,8 @@ ${h(5)}<p class="credit">${t('Figures 1–9 and 11–14 extracted from the paper
   doi = {10.1109/ACCESS.2026.3711332}
 }</pre><button class="blue" id="copy">${t('Copy BibTeX','BibTeX 복사')}</button></article></div></div>`}
 function chart(){let vals=[[805,1523,1946,551],[383,90,101,1307],[29,28,190,484],[39,33,238,617]][$('#place').selectedIndex];document.querySelectorAll('.row').forEach((r,i)=>{r.querySelector('i').style.width=vals[i]/20+'%';r.querySelector('span').textContent=(vals[i]/1000).toFixed(3)+' m'})}
-function paperReview(survey,previous){
- const questions=survey?[
-  ['keys-layers',t('What do the 44 and 59 in the survey count?','서베이에서 44와 59는 각각 무엇을 센 값일까요?'),[t('Studies of attacks and defenses','공격 연구와 방어 연구의 논문 수'),t('Incidents and recoveries','사고 발생 건수와 복구 건수')],0,t('Figure 5 groups 103 publications by research focus. It does not measure how often incidents occur.','그림 5는 문헌 103편을 연구 주제에 따라 분류합니다. 실제 사고 발생 빈도는 이 그림에서 알 수 없습니다.')],
-  ['keys-map',t('Which layer covers the validity of a shared digital key?','공유받은 디지털 키의 권한이 유효한지 확인하는 계층은 어디일까요?'),[t('Physical','물리 계층'),t('Application','애플리케이션 계층')],1,t('The physical layer provides ranging evidence. The application checks the rights granted to the recipient.','물리 계층은 거리 측정의 근거를 제공합니다. 전달받은 권한의 범위와 유효성은 애플리케이션 계층에서 다룹니다.')],
-  ['keys-share',t('At noon the shared key expires. The phone is 1 m away and the limit is 2 m. What happens to a new unlock request?','정오에 공유 키가 만료됐습니다. 허용 거리는 2 m이고 폰은 1 m 앞에 있어요. 새로 문을 열어 달라는 요청은 어떻게 될까요?'),[t('Allowed because the phone is near','가까이 있으므로 허용'),t('Denied because access expired','권한이 만료되어 거부')],1,t('In this example both checks must pass. The request fails the time check even though it passes the distance check.','이 예시에서는 거리와 권한 조건을 모두 충족해야 합니다. 거리는 허용 범위 안이지만 사용 기한이 지났습니다.')]
- ]:[
-  ['pbr',t('The phase dial shows 120° after one full turn. What is the unwrapped phase?','위상계가 한 바퀴를 돈 뒤 120°를 가리킵니다. 누적 위상은 얼마일까요?'),['120°','480°'],1,t('One full turn adds 360°. The phase plot keeps that turn, so 360° + 120° = 480°.','한 바퀴는 360°입니다. 누적 위상 그래프는 회전한 횟수도 반영하므로 360°와 120°를 더해 480°가 됩니다.')],
-  ['rtt',t('The full exchange takes 73.3 ns including a 40 ns reply delay. How long did the signal travel one way?','전체 왕복 시간 73.3 ns 중 응답 대기가 40 ns입니다. 신호가 한 방향으로 이동한 시간은 얼마일까요?'),['16.65 ns','33.3 ns'],0,t('Subtract the 40 ns wait. The remaining 33.3 ns covers both directions, so one leg takes 16.65 ns.','응답 대기 시간을 빼면 왕복 전파 시간은 33.3 ns입니다. 양방향 이동 시간이 같다고 보면 편도는 16.65 ns입니다.')],
-  ['site',t('At 5 m, where did Pixel 9 have a smaller mean absolute error?','5 m 거리에서 Pixel 9의 평균 절대 오차가 더 작았던 장소는 어디일까요?'),[t('Corridor','복도'),t('Underground garage','지하주차장')],1,t('The mean absolute error was 0.101 m in the garage and 1.946 m in the corridor. Other devices showed different patterns.','지하주차장에서는 0.101 m, 복도에서는 1.946 m였습니다. 다른 기기에서도 같은 순서가 나타나는지 그래프에서 비교해 보세요.')]
- ]
- renderQuestions(questions,previous,survey)
-}
-function renderQuestions(questions,previous,survey,source){
- const id=source?'note-review':survey?'keys-review':'cs-review',label=t('Quick check','이해 확인')
- const section=document.createElement('section')
- section.id=id
- section.className='paperReview'
- section.innerHTML=`<h2>${label}</h2><div class="reviewProgress"><output aria-live="polite"></output><button class="blue">${t('Try again','다시 풀기')} ↺</button></div>`+
- questions.map(([link,q,answers],n)=>`<fieldset><legend><b>0${n+1}</b> ${q}</legend><div class="exButtons">${answers.map(a=>`<button type="button" aria-pressed="false">${a}</button>`).join('')}</div><div class="exRead" role="status" hidden></div></fieldset>`).join('')
- const cite=source||$(survey?'#keys-cite':'#citation')
- cite.before(section)
- if(source)section.onclick=e=>{
-  const link=e.target.closest('a')
-  if(link){e.preventDefault();jumpTo(document.getElementById(link.hash.slice(1)))}
- }
- else for(const parent of [$('.csLinks'),$('aside')]){
-  const a=document.createElement('a')
-  a.href='#'+id;a.textContent=label
-  parent.querySelector('a[href="#'+cite.id+'"]').before(a)
- }
- const fields=[...section.querySelectorAll('fieldset')]
- const selected=questions.map((_,i)=>previous?.[i]??-1)
- function draw(){
-  const done=selected.filter(v=>v>=0).length,score=selected.filter((v,i)=>v===questions[i][3]).length
-  section.querySelector('output').textContent=t(done+' of 3 answered / '+score+' correct', '3문항 중 '+done+'문항 응답 / 정답 '+score+'개')
-  fields.forEach((field,i)=>{
-   const [link,,,correct,why]=questions[i],choice=selected[i]
-   field.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===choice)))
-   const msg=field.querySelector('.exRead')
-   msg.hidden=choice<0
-   msg.classList.toggle('correct',choice===correct)
-   msg.innerHTML=choice<0?'':`<strong>${choice===correct?t('Correct','정답입니다'):t('Try again','다시 생각해 보세요')}</strong> ${why} <a class="blue" href="#${link}">${t('Review section','관련 설명 보기')} ↑</a>`
-  })
- }
- fields.forEach((field,i)=>field.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{selected[i]=j;draw()}))
- section.querySelector('.reviewProgress button').onclick=()=>{selected.fill(-1);draw();section.scrollIntoView()}
- draw()
-}
-
-ids.push('cs-review')
-carIds.push('keys-review')
 function render(keep=false){
  const topic=keep?[...document.querySelectorAll(".prTopics button")].findIndex(b=>b.getAttribute("aria-pressed")==="true"):0
- const answers=keep?[...document.querySelectorAll('.paperReview fieldset')].map(f=>[...f.querySelectorAll('button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')):null
  const surveyState=keep&&$('#ksFrom')?{from:$('#ksFrom').value,to:$('#ksTo').value,layer:[...document.querySelectorAll('#ksTabs button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')}:null
  const activeSlide=keep?Math.max(0,[...document.querySelectorAll('.csSwitch button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')):0
 let id=location.hash.slice(1),study=studyRoutes.indexOf(id),proj=projectRoutes.indexOf(id),pin=patentRoutes.indexOf(id),group=pubIds.includes(id),k=carIds.includes(id)||id==='keyless-entry',a=ids.includes(id)||id==='channel-sounding',place=$('#place')?.selectedIndex||0
@@ -198,10 +146,9 @@ document.title=$('h1').textContent+' | '+(id?'0JAE':'Wireless Security')
 if(a){selectPaperSlide(activeSlide);$('#place').selectedIndex=place;$('#place').onchange=chart;chart()}if(a||k){$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent=t('Copied!','복사 완료')}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=t('Press Ctrl/Cmd + C','Ctrl/Cmd + C로 복사하세요')}}}
 if(pin>=0||study===7||study===9)patentControls()
 exploreNote(a?"channel-sounding":k?"keyless-entry":id)
-if(a||k)paperReview(k,answers)
-if(study>=0 && typeof wireStudy==='function')wireStudy(study,answers,keep?activeSlide:null)
-if(pin>=0)wirePatentPage(pin,answers,activeSlide)
-if(proj>=0)wireProject(proj,answers,topic)
+if(study>=0 && typeof wireStudy==='function')wireStudy(study,keep?activeSlide:null)
+if(pin>=0)wirePatentPage(pin,activeSlide)
+if(proj>=0)wireProject(proj,topic)
 if(a||k||study>=0||pin>=0)readingTools()
 wire();wave()
 if(sub||group)$('#'+id).scrollIntoView();else if(keep){if(anchor)scrollBy(0,$('#'+anchor).getBoundingClientRect().top-delta)}

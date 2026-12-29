@@ -146,11 +146,10 @@ function patentPage(i){
  <div class="csLinks">${link}
  <button data-jump="figures">${t('Drawings','원본 도면')}</button>
  <button data-jump="demo">${t('Interactive','작동 예시')}</button>
- <button data-jump="check">${t('Quick check','이해 확인')}</button>
  <button data-jump="source">${t('Patent record','등록 정보')}</button></div></section>
  <section class="csGallery studyGallery" aria-label="${t('Patent drawings','특허 도면')}"></section>${box.innerHTML}</div>`
 }
-function wirePatentPage(i,answers,slide){
+function wirePatentPage(i,slide){
  const root=$('.patentPaper'),article=root.querySelector('article'),figures=root.querySelector('.studyGallery')
  const scene=article.querySelector('.ioDemo,.exScene')
  if(i===1){
@@ -181,22 +180,7 @@ function wirePatentPage(i,answers,slide){
   new MutationObserver(update).observe(scene.querySelector('.exPhase'),{childList:true})
   update()
  }
- const q=noteQuestion
- const questions=[
- [
- q(t('Do A and B share a single counter?','A와 B가 카운터 하나를 공유할까요?'),t('One per ECU','ECU별로 따로 관리'),t('One per bus','버스마다 하나'),t('The bus is shared, but each controller keeps its own history.','같은 버스에 연결해도 전송 이력은 제어기마다 다릅니다.'),1),
- q(t('After B’s error, what is A’s last result?','B에 오류가 생긴 직후 A의 마지막 결과는 무엇일까요?'),t('Success','전송 성공'),t('Error','오류'),t('Only B’s record changes in the third step.','세 번째 단계에서는 B의 기록만 바뀝니다.'),0,'note-demo'),
- q(t('How can you validate an estimate?','추정값을 어떻게 검증할 수 있을까요?'),t('Compare synchronized ECU logs','같은 시각의 해당 ECU 로그와 비교'),t('Count the connected devices','기기 수 확인'),t('Match the controller and time interval before comparing values.','제어기와 관측 구간을 일치시켜 내부 기록과 비교합니다.'),1,'note-demo')],
- [
- q(t('Which number labels the phone?','도면에서 사용자 단말기의 번호는 무엇일까요?'),'3','1',t('The phone is 3 and the connected appliance is 1.','단말기는 3번이고 제어 대상인 IoT 기기는 1번입니다.'),0,'note-figures'),
- q(t('With a 2 s delay, what is on at 1.5 s?','반응 시간이 2초라면 1.5초에 켜진 것은 무엇일까요?'),t('Only the app switch','앱 스위치만'),t('Both switch and lamp','스위치와 조명 모두'),t('The tap occurs at 0.5 s. The lamp lights at 2.5 s.','0.5초에 화면을 누르고 2초 뒤인 2.5초에 조명이 켜집니다.'),1,'note-demo'),
- q(t('What confirms the physical result?','실제 동작을 확인하려면 무엇을 봐야 할까요?'),t('Light from the lamp','실제 조명의 점등'),t('The app label','앱 표시'),t('The screen can change before the device responds.','화면은 기기가 반응하기 전에 먼저 바뀔 수 있습니다.'),0,'note-demo')],
- [
- q(t('Which action sends the new value in this example?','예시에서 새 설정값이 전송되는 시점은 언제일까요?'),t('Save','저장'),t('Open menu','메뉴 열기'),t('Editing changes the local display until Save is selected.','저장하기 전까지는 화면에만 변경값이 표시됩니다.'),1,'note-demo'),
- q(t('Is a setpoint of 23 °C the measured room temperature?','희망 온도 23°C가 현재 실내 온도일까요?'),t('No, it is the target','아니요, 목표 온도입니다'),t('Yes','예'),t('The room can still be at 21 °C after confirmation.','설정이 반영돼도 실내 온도는 여전히 21°C일 수 있습니다.'),0,'note-demo'),
- q(t('Does coincident timing establish the cause?','동작과 통신 시점이 같으면 원인이 확정될까요?'),t('Check background activity too','백그라운드 동작도 확인'),t('Timing is sufficient','시점만으로 충분'),t('An unrelated update can occur at the same time.','다른 업데이트가 같은 시점에 발생할 수도 있습니다.'),0,'note-demo')]
- ][i]
  figures.id='note-figures'
- setupNote(root,{figures,demo:i===1?$('.lagPreset'):scene,source:article.querySelector('.studySource')},questions,answers)
+ setupNote(root,{figures,demo:i===1?$('.lagPreset'):scene,source:article.querySelector('.studySource')})
 }
 

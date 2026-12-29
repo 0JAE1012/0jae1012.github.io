@@ -103,20 +103,6 @@ function digitalKeySurvey(){
  <div class="actions"><a href="https://www.ksae.org/journal_list/search_index.php?keyfield=&amp;keyword=&amp;kwon_title=JUVDJUI2JTk4JUVBJUIzJTg0JUVEJTk1JTk5JUVDJTg4JUEwJUVCJThDJTgwJUVEJTlBJThD&amp;mode=view&amp;page=241&amp;page_mode=all&amp;sid=57148">${t('KSAE record','학회 등록 정보')} ↗</a><a href="#conf-kr">${t('Korean conferences','국내 학술대회')} →</a></div></article></div></div>`
 }
 // A short interpretation check for each paper, ordered like studyRoutes.
-function studyChecks(){
- return [
- [t('What does the depth comparison measure?','깊이 지도의 비교 수치는 무엇을 나타낼까요?'),t('Collision probability','충돌 확률'),t('Vehicle–background separation','차량과 배경의 깊이 차이'),1,t('The comparison uses predicted depth. A driving decision would require additional evidence.','깊이 추정 모델의 출력에서 차량과 배경이 얼마나 구분되는지 비교한 값입니다. 주행 판단에는 별도 검증이 필요합니다.')],
- [t('Which Jetson result stays at 74.25% at all three precisions?','Jetson에서 세 정밀도 모두 74.25%인 방법은 무엇일까요?'),'U3D','H-Opt',0,t('U3D stays at 74.25%. H-Opt changes from 98.01% to 74.25%, a drop of 23.76 percentage points.','U3D는 세 조건에서 같습니다. H-Opt는 98.01%에서 74.25%로 23.76%p 낮아집니다.')],
- [t('Which observation confirms that the light switched on?','조명이 켜졌는지 확인하려면 무엇을 관찰해야 할까요?'),t('The app icon','앱 아이콘'),t('The physical lamp','실제 조명'),1,t('The interface can update before the appliance does. Compare the device state with the app event.','화면이 먼저 바뀔 수 있습니다. 앱에서 발생한 이벤트와 실제 기기의 상태를 구분해야 합니다.')],
- [t('What can still be compared after internal names change?','코드 내부의 이름이 바뀌어도 비교할 수 있는 것은 무엇일까요?'),t('User actions and observable results','사용자 동작과 관찰된 결과'),t('Original function names','원래 함수 이름'),0,t('An observable action provides a reference point across versions. The poster presents this research idea.','같은 사용자 동작을 기준으로 버전별 결과를 비교할 수 있습니다. 포스터에서 제시한 연구 아이디어입니다.')],
- [t('Can a quiet interval be normal?','메시지가 없는 구간도 정상일 수 있을까요?'),t('Yes, for event-driven traffic','이벤트가 없으면 가능해요'),t('No, always a fault','항상 오류예요'),0,t('An event-driven signal can remain quiet until its triggering condition occurs.','이벤트 기반 메시지는 조건이 충족될 때만 발생하므로 관측 구간에 없을 수도 있습니다.')],
- [t('The rule ran on time, but the lamp reacted late. Which interval matters?','규칙은 제때 실행됐지만 조명이 늦게 켜졌다면 어느 구간을 봐야 할까요?'),t('Observation to rule','관찰에서 규칙 실행까지'),t('Rule to action','규칙 실행에서 기기 동작까지'),1,t('Compare the rule timestamp with the physical change to isolate execution delay.','규칙이 실행된 시각과 실제 상태가 변한 시각을 비교하면 동작 지연을 구분할 수 있습니다.')],
- [t('What changes when the same CAN IDs arrive in a different rhythm?','CAN ID 순서가 같은데 도착 리듬이 달라지면 어떤 값이 바뀔까요?'),t('Frame intervals','프레임 간격'),t('ID order','ID 순서'),0,t('The example holds the order fixed. Compare the gaps at the full 100 ms window.','예시에서 ID 순서는 고정됩니다. 관측 구간을 100 ms로 늘리고 두 패턴의 간격을 비교해 보세요.')],
- [t('Which model gains the most IoU from combining both augmentations?','두 증강 방식을 결합했을 때 원본 대비 IoU 증가 폭이 가장 큰 모델은 무엇일까요?'),'FPN','U-Net 1',1,t('U-Net 1 gains 32.22 percentage points. FPN has the highest final score, but gains 2.43 points.','U-Net 1은 32.22%p 올랐습니다. 최종 IoU가 가장 높은 FPN의 증가 폭은 2.43%p입니다.')],
- [t('Does identity verification establish consent for a particular transaction?','본인 확인만으로 특정 거래에 대한 동의까지 확인할 수 있을까요?'),t('Yes','예'),t('Check separately','별도로 확인해야 해요'),1,t('Identity establishes who is present. Consent records what that person agreed to.','본인 확인은 누구인지, 거래 동의는 어떤 요청에 동의했는지를 확인하는 절차입니다.')],
- [t('Which generation adds UWB in Table 1?','표 1에서 UWB가 추가된 세대는 무엇일까요?'),'Digital Key 3.0','Digital Key 2.0',0,t('In this paper, 3.0 adds UWB ranging to NFC and BLE. Key validity remains a separate check.','논문의 분류에서 3.0은 NFC와 BLE에 UWB 거리 측정을 더합니다. 키의 유효성은 따로 확인합니다.')]
- ]
-}
 function studyHeader(i,question,authors){
  const [venue,en,kr,r,k]=papers[i]
  const title=t(en,kr||en)
@@ -126,9 +112,9 @@ function studyHeader(i,question,authors){
  <h1>${title.replace('SHARP:', '<span>SHARP:</span>')}</h1><p>${question}</p>
  <div class="csAuthors ksAuthors">${names}</div>
  <div class="csLinks">${source?`<a href="${source}">${i===0?'arXiv':[3,4,5].includes(i)?t('Program','학회 프로그램'):t('Paper','논문 원문')} ↗︎</a>`:''}
- <button data-jump="demo">${t('Interactive','직접 살펴보기')}</button><button data-jump="check">${t('Quick check','이해 확인')}</button><button data-jump="source">${t('Citation','논문 정보')}</button></div></section>`
+ <button data-jump="demo">${t('Interactive','직접 살펴보기')}</button><button data-jump="source">${t('Citation','논문 정보')}</button></div></section>`
 }
-function wireStudy(i,answers,slide){
+function wireStudy(i,slide){
  const root=$('.studyPaper'),article=root.querySelector('article')
  const tips=[
   t('Drag the divider, then switch between the camera and depth views.','경계선을 움직인 뒤 카메라 영상과 깊이 지도를 전환해 보세요.'),
@@ -148,9 +134,7 @@ function wireStudy(i,answers,slide){
  const start=targets.demo.closest('figure')||targets.demo
  start.before(hint)
  targets.demo=hint
- const [question,a,b,right,why]=studyChecks()[i]
- const questions=[['note-demo',question,[a,b],right,why],...studyExtras(i)]
- setupNote(root,targets,questions,answers)
+ setupNote(root,targets)
  noteGallery(root,article,i,slide??(i===6?2:i===1?1:0))
  const source=targets.source
  const copy=document.createElement('button')
@@ -202,11 +186,9 @@ function jumpTo(el){
  el.focus({preventScroll:true})
  el.scrollIntoView({block:'start'})
 }
-function setupNote(root,targets,questions,answers){
+function setupNote(root,targets){
  targets.demo.id='note-demo'
  root.querySelector('.studyOverview').id='note-intro'
- renderQuestions(questions,answers,false,targets.source)
- targets.check=root.querySelector('.paperReview')
  root.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jumpTo(targets[b.dataset.jump]))
 }
 function readingTools(){
@@ -218,7 +200,6 @@ function readingTools(){
   if(j===undefined)return
   e.preventDefault();buttons[j].click();buttons[j].focus()
  }
- const review=$('.paperReview')
  const nav=document.createElement('div')
  nav.className='noteNav'
  const gallery=$('.csGallery')
@@ -227,44 +208,5 @@ function readingTools(){
   const b=document.createElement('button')
   b.textContent=label;b.onclick=()=>jumpTo(el);nav.append(b)
  }
- review.after(nav)
+ $("article").append(nav)
 }
-function noteQuestion(q,yes,no,why,pos=0,link='note-intro'){
- return [link,q,pos?[no,yes]:[yes,no],pos,why]
-}
-function studyExtras(i){
- const q=noteQuestion
- return [
- [
- q(t('What does the smaller gap of 26.9% imply?','깊이 차이가 26.9%로 작아지면 무엇을 의미할까요?'),t('Less separation','차량과 배경이 덜 구분됨'),t('A shorter physical distance','실제 차량 간 거리 감소'),t('The estimated depth of the vehicle is closer to that of the background.','차량과 배경의 추정 깊이가 더 비슷해진다는 의미입니다.')),
- q(t('Which view shows the estimated distance?','추정 거리를 확인할 화면은 어느 쪽일까요?'),t('Depth map','깊이 지도'),t('Camera image','카메라 영상'),t('The depth map encodes the model’s estimate at each pixel.','깊이 지도는 픽셀마다 모델이 추정한 깊이를 보여 줍니다.'),1,'note-demo')],
- [
- q(t('How far did H-Opt fall from FP32 to INT8?','H-Opt의 FP32와 INT8 결과는 몇 %p 차이일까요?'),'23.76%p','74.25%p',t('Subtract 74.25 from 98.01 to compare rates in percentage points.','두 비율 98.01%와 74.25%의 차이는 23.76%p입니다.'),1,'note-demo'),
- q(t('What makes a runtime comparison meaningful?','실행 시간을 비교할 때 무엇을 맞춰야 할까요?'),t('Hardware and timing boundaries','장비와 측정 구간'),t('Model name alone','모델 이름만'),t('Different stages can contribute to the reported time.','어느 처리 단계까지 포함했는지에 따라 실행 시간이 달라집니다.'))],
- [
- q(t('How many commercial apps were included?','평가에 사용한 상용 앱은 몇 개일까요?'),'5','6',t('The team evaluated five commercial apps and one in-house app.','상용 앱 5개와 연구팀이 만든 앱 1개를 평가했습니다.'),1),
- q(t('Does a result automatically apply after an update?','업데이트 후에도 기존 평가가 그대로 유효할까요?'),t('Recheck the version','버전별 재확인 필요'),t('Always','항상 유효'),t('App behavior can change across releases.','버전이 바뀌면 같은 버튼의 동작도 달라질 수 있습니다.'))],
- [
- q(t('What did the 2023 poster present?','2023년 포스터는 무엇을 제시했나요?'),t('A research idea','연구 아이디어'),t('The 2025 evaluation','2025년 평가 결과'),t('The commercial app evaluation appears in the later article.','상용 앱 평가 결과는 후속 저널 논문에 실렸습니다.'),1),
- q(t('What can stay familiar after an update?','업데이트 뒤에도 사용자에게 익숙하게 남을 수 있는 것은 무엇일까요?'),t('The light switch','조명 스위치'),t('Every internal name','모든 내부 식별자'),t('The same control can remain visible across code changes.','내부 코드가 바뀌어도 사용자에게는 같은 조작 화면이 보일 수 있습니다.'),0,'note-demo')],
- [
- q(t('What triggers an event-driven message?','이벤트 기반 메시지는 언제 발생하나요?'),t('A qualifying event','특정 사건 발생 시'),t('Every fixed interval','항상 일정한 간격마다'),t('The trigger determines when a message appears.','설정된 조건이 충족된 시점에 메시지가 나타납니다.'),1,'note-demo'),
- q(t('What should a dataset comparison document?','데이터셋을 비교할 때 무엇을 기록해야 할까요?'),t('Event mix and controller states','이벤트 구성과 제어기 상태'),t('Only the file size','파일 크기만'),t('Different operating conditions change which messages are expected.','운행 조건에 따라 정상적으로 예상되는 메시지도 달라집니다.'))],
- [
- q(t('The sensor report arrives late. Which stage is delayed?','센서의 관측 결과가 늦게 도착하면 어디에서 지연이 생긴 걸까요?'),t('Reporting','정보 전달'),t('Lamp operation','조명 동작'),t('The rule receives an older observation.','규칙은 과거 상태를 뒤늦게 전달받습니다.')),
- q(t('Which record separates the two delays?','두 지연을 구분하려면 어떤 기록이 필요할까요?'),t('Observation, rule and action times','관측, 규칙 실행, 동작 시각'),t('Final lamp state only','최종 조명 상태만'),t('The rule timestamp divides the two intervals.','규칙 실행 시각을 기준으로 앞뒤 구간을 비교합니다.'),1,'note-demo')],
- [
- q(t('What is the cost of a longer observation window?','관측 구간을 늘리면 어떤 비용이 생길까요?'),t('Longer wait for data','데이터 수집 대기 시간 증가'),t('Changed CAN IDs','CAN ID 변경'),t('A complete window takes time to collect.','구간을 채울 때까지 판단을 기다려야 합니다.'),1,'note-demo'),
- q(t('Which features worked best together here?','이 실험에서 함께 사용했을 때 가장 잘 구분된 특징은 무엇일까요?'),t('Order and intervals','순서와 간격'),t('Order alone','순서만'),t('Time gaps add information to the identifier sequence.','ID 순서가 같아도 도착 간격에서 차이가 드러납니다.'))],
- [
- q(t('What does IoU compare?','IoU는 무엇을 비교하나요?'),t('Overlap of two regions','두 영역의 겹침'),t('Training duration','학습 시간'),t('IoU divides the intersection area by the union area.','예측 영역과 정답 영역의 교집합 면적을 합집합 면적으로 나눕니다.')),
- q(t('Which training condition led all three models?','세 모델에서 모두 IoU가 가장 높은 학습 조건은 무엇일까요?'),t('Combined augmentation','두 증강 방식 결합'),t('Original data alone','원본 데이터만'),t('All three peaked with both augmentations on this dataset.','이 데이터셋에서는 두 방식을 결합했을 때 세 모델 모두 최고점을 기록했습니다.'),1,'note-demo')],
- [
- q(t('What does identity verification establish?','본인 확인으로 무엇을 알 수 있을까요?'),t('Who made the request','요청한 사람'),t('The agreed amount','동의한 금액'),t('Transaction details need their own confirmation.','거래 금액 등 세부 사항은 별도로 확인해야 합니다.'),0,'note-demo'),
- q(t('Does a request involve multiple service layers?','거래 요청은 여러 서비스 계층을 거치나요?'),t('Yes','예'),t('Only the avatar','아바타만 관여'),t('The review covers networks, systems, data and services.','논문은 네트워크, 시스템, 데이터와 서비스에 걸쳐 보호 조치를 분류합니다.'),1)],
- [
- q(t('What does a valid reply help establish?','유효한 응답으로 확인할 수 있는 것은 무엇일까요?'),t('Participation of the key','등록된 키의 참여'),t('Exact distance','정확한 거리'),t('Distance requires a separate measurement.','거리 정보는 별도로 측정해야 합니다.'),1),
- q(t('Which radios remain in version 3.0 alongside UWB?','표에서 3.0이 UWB와 함께 사용하는 통신 방식은 무엇일까요?'),'NFC + BLE',t('NFC only','NFC만'),t('Table 1 lists all three for version 3.0.','표 1의 3.0 행에 세 방식이 함께 나옵니다.'),0,'note-demo')]
- ][i]
-}
-
